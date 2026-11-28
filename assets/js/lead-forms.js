@@ -3,7 +3,7 @@
   if (window.__nsgLeadForms) return;
   window.__nsgLeadForms = true;
   var endpoint = 'https://109-68-213-160.sslip.io/site-lead';
-  var selector = '#smeta-form,form.nsg-lm__f,form.nsg-lm2__f';
+  var selector = '#smeta-form,form.nsg-lm__f,form.nsg-lm2__f,form.nsg-cf__f,form.po05cf__f';
   var readyAt = Date.now();
   var offers = {
     '/blog/svadba-ceremoniya-nabor-slov/': ['Нужна церемония с вашей историей?', 'Готовый текст поможет подготовиться самостоятельно. Если нужна организация свадьбы с личной церемонией, обсудим вашу историю, дату и состав команды.', 'Обсудить церемонию и свадьбу', '/blog/vyezdnaya-registraciya-braka/', 'Как устроена выездная церемония'],
@@ -93,7 +93,8 @@
       .then(function (data) {
         if (!data || data.ok !== true || !data.lead_id) throw new Error('Unconfirmed');
         // tg-field.js emits the confirmed goal; do not count it twice here.
-        var success = magnet ? magnet.querySelector('.nsg-lm2__ok,.nsg-lm__ok') : document.getElementById('smeta-ok');
+        var inlineOffer = form.matches('form.nsg-cf__f,form.po05cf__f');
+        var success = magnet ? magnet.querySelector('.nsg-lm2__ok,.nsg-lm__ok') : inlineOffer ? form.parentNode.querySelector('.nsg-cf__ok,.po05cf__ok') : document.getElementById('smeta-ok');
         if (success) { form.hidden = true; success.hidden = false; if (magnet) magnet.classList.add('done'); }
         else out.textContent = 'Заявка принята. Свяжемся с вами, чтобы уточнить детали.';
       })

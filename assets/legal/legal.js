@@ -1,7 +1,7 @@
 /* НАВСЕГДА · 152-ФЗ: cookie-уведомление + обязательное согласие в любой форме с персональными данными */
 (function(){
   // Shared form repair and confirmed conversion tracking, including old exported pages.
-  function leadScripts(){var s=document.createElement('script');s.src='/assets/js/lead-forms.js?v=conversion20261118';document.head.appendChild(s);}
+  function leadScripts(){var s=document.createElement('script');s.src='/assets/js/lead-forms.js?v=conversion20261129';document.head.appendChild(s);}
   leadScripts();
   var ev=location.pathname.indexOf('/event/')===0;
   var POL=ev?'/event/politika-konfidencialnosti/':'/privacy/', SOG=ev?'/event/soglasie/':'/soglasie/';
