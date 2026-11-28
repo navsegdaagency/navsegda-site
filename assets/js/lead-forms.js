@@ -3,7 +3,7 @@
   if (window.__nsgLeadForms) return;
   window.__nsgLeadForms = true;
   var endpoint = 'https://109-68-213-160.sslip.io/site-lead';
-  var selector = '#smeta-form,form.nsg-lm__f,form.nsg-lm2__f,form.nsg-cf__f,form.po05cf__f';
+  var selector = '#smeta-form,form#leadForm,form.nsg-lm__f,form.nsg-lm2__f,form.nsg-cf__f,form.po05cf__f';
   var readyAt = Date.now();
   var offers = {
     '/blog/svadba-ceremoniya-nabor-slov/': ['Нужна церемония с вашей историей?', 'Готовый текст поможет подготовиться самостоятельно. Если нужна организация свадьбы с личной церемонией, обсудим вашу историю, дату и состав команды.', 'Обсудить церемонию и свадьбу', '/blog/vyezdnaya-registraciya-braka/', 'Как устроена выездная церемония'],
@@ -76,13 +76,14 @@
     var fields = new FormData(form);
     if (String(fields.get('_website') || fields.get('_hp') || '').trim()) return;
     if (Date.now() - readyAt < 1500) { out.textContent = 'Проверьте данные и повторите отправку через пару секунд.'; return; }
-    var name = String(fields.get('name') || '').trim(), contact = String(fields.get('contact') || '').trim();
+    var name = String(fields.get('name') || '').trim(), contact = String(fields.get('contact') || fields.get('phone') || '').trim();
     if (!name || contact.replace(/[^\d@a-z_]/gi, '').length < 5) { out.textContent = 'Укажите имя и телефон или Telegram для ответа.'; return; }
     var magnet = form.closest('.nsg-lm2,.nsg-lm');
-    var kind = magnet ? ('lead-magnet-' + (magnet.getAttribute('data-lm') || 'checklist')) : 'blog-smeta';
+    var band = form.id === 'leadForm';
+    var kind = magnet ? ('lead-magnet-' + (magnet.getAttribute('data-lm') || 'checklist')) : band ? 'airpocy-lead' : (form.getAttribute('data-form') || 'blog-smeta');
     var payload = {form: kind, name: name, contact: contact, page: location.origin + location.pathname,
       message: (magnet ? 'Запрос материала: ' : 'Запрос расчёта: ') + document.title, _consent: true};
-    ['when', 'guests', 'budget', 'tg', 'heard'].forEach(function (key) {
+    ['when', 'date', 'guests', 'budget', 'tg', 'heard', 'event_type', 'venue'].forEach(function (key) {
       var value = String(fields.get(key) || '').trim(); if (value) payload[key === 'when' ? 'date' : key] = value;
     });
     var button = form.querySelector('[type="submit"],button');
@@ -94,7 +95,7 @@
         if (!data || data.ok !== true || !data.lead_id) throw new Error('Unconfirmed');
         // tg-field.js emits the confirmed goal; do not count it twice here.
         var inlineOffer = form.matches('form.nsg-cf__f,form.po05cf__f');
-        var success = magnet ? magnet.querySelector('.nsg-lm2__ok,.nsg-lm__ok') : inlineOffer ? form.parentNode.querySelector('.nsg-cf__ok,.po05cf__ok') : document.getElementById('smeta-ok');
+        var success = magnet ? magnet.querySelector('.nsg-lm2__ok,.nsg-lm__ok') : band ? document.getElementById('formOk') : inlineOffer ? form.parentNode.querySelector('.nsg-cf__ok,.po05cf__ok') : document.getElementById('smeta-ok');
         if (success) { form.hidden = true; success.hidden = false; if (magnet) magnet.classList.add('done'); }
         else out.textContent = 'Заявка принята. Свяжемся с вами, чтобы уточнить детали.';
       })
