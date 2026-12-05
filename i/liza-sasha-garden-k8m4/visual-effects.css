@@ -1,0 +1,38 @@
+/* Depth is decorative: copy and controls remain on a stable, readable plane. */
+.hero-stage{isolation:isolate;perspective:1200px}
+.hero-photos,.memory-grid{perspective:1100px}
+.hero-photo,.memory{--rest:-6deg;--rx:0deg;--ry:0deg;--lift:0px;position:relative;transform-style:preserve-3d;transform:translateY(var(--lift)) rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rest));box-shadow:2px 3px 0 #b8ac8f,5px 7px 0 #c6bda5,0 26px 48px #0e251b80;transition:box-shadow .45s}
+.hero-photo.liza,.memory.liza{--rest:6deg;transform:translateY(var(--lift)) rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rest))}
+.hero-photo:after,.memory:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 15%,#fff8df28 40%,transparent 65%);opacity:.5;transform:translateZ(2px)}
+.hero-photo figcaption,.memory figcaption{transform:translateZ(14px)}
+.memory .tape{transform:translateZ(20px) rotate(-5deg)}
+.fx-bloom{position:absolute;pointer-events:none;user-select:none;z-index:-1;width:clamp(250px,33vw,540px);filter:drop-shadow(0 22px 18px #10271d80);transform:translate3d(0,var(--bloom-y,0px),20px) rotate(var(--bloom-r,-18deg));opacity:.9}
+.hero-stage>.fx-bloom:first-child{left:-160px;bottom:-75px}
+.hero-stage>.fx-bloom:nth-child(2){right:-160px;top:-150px;--bloom-r:165deg;opacity:.65}
+.invitation,.rsvp-section{position:relative;isolation:isolate}
+.invitation>.fx-bloom{right:-190px;top:80px;--bloom-r:110deg;width:400px;opacity:.5}
+.rsvp-section>.fx-bloom{left:-160px;bottom:-120px;--bloom-r:8deg;width:440px}
+.letter-scene{--unfold:0;width:210px;height:176px;margin:0 auto 32px;perspective:900px;position:relative}
+.letter-envelope{position:absolute;left:15px;right:15px;bottom:8px;height:112px;background:linear-gradient(135deg,#9baa8d,#536e55);border:1px solid #c0c3a366;border-radius:3px;box-shadow:0 25px 35px #0d241b80;transform-style:preserve-3d;transform:rotateX(12deg) rotateY(-12deg) rotateZ(-5deg)}
+.letter-note{position:absolute;inset:12px 13px 8px;padding:12px 0;background:linear-gradient(135deg,#f6eedb,#d8d1b9);color:#36503c;box-shadow:0 1px 5px #1f382b55;transform:translate3d(0,calc(var(--unfold)*-66px),1px);text-align:center;display:flex;flex-direction:column;justify-content:center}
+.letter-note b{font:400 33px/1.2 var(--script)}
+.letter-note small{font:400 8px/1.6 var(--sans);letter-spacing:.18em}
+.letter-pocket{position:absolute;inset:0;background:linear-gradient(130deg,#8c9d7e,#637d5e);clip-path:polygon(0 0,50% 49%,100% 0,100% 100%,0 100%);transform:translateZ(3px);border-radius:3px}
+.letter-pocket:after{content:'';position:absolute;inset:0;background:linear-gradient(33deg,transparent 49.5%,#d1d2b133 50%,transparent 50.5%),linear-gradient(-33deg,transparent 49.5%,#d1d2b133 50%,transparent 50.5%)}
+.letter-flap{position:absolute;inset:0;background:linear-gradient(160deg,#aeb79a,#708664);clip-path:polygon(0 0,100% 0,50% 57%);transform-origin:top;transform:translateZ(4px) rotateX(calc(var(--unfold)*-165deg));backface-visibility:visible;filter:drop-shadow(0 2px 1px #19352344)}
+.letter-seal{position:absolute;top:40px;left:calc(50% - 17px);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#f3d9a1,#c49b4d 50%,#8f682e);box-shadow:inset 0 0 0 3px #d5b570,inset 0 0 0 4px #a48144,0 3px 4px #293e3066;transform:translateZ(6px) translateY(calc(var(--unfold)*12px));opacity:calc(1 - var(--unfold));color:#735124;font:24px/1 var(--serif)}
+.day{position:relative;background:radial-gradient(ellipse at 30% 10%,#6a7c594d,transparent 65%),var(--soft)}
+.wedding-calendar{--rx:0deg;--ry:0deg;--lift:0px;position:relative;isolation:isolate;padding:25px 16px 21px;border:1px solid #d5d9bb4d;background:linear-gradient(125deg,#647655,#40583f);border-radius:2px;box-shadow:3px 5px 0 #83916a,6px 9px 0 #3b5034,0 26px 35px #19312166;transform:perspective(1000px) translateY(var(--lift)) rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(-2deg);width:374px}
+.wedding-calendar .chosen{background:radial-gradient(ellipse at 30% 20%,#efddab33,#d5b5780d);box-shadow:0 7px 9px #1b362766;border-radius:50%;text-shadow:0 1px 4px #fff3bf66;transform:translateZ(12px)}
+.general-venue{--rx:0deg;--ry:0deg;--lift:0px;overflow:visible!important;width:calc(100% - 64px);max-width:1000px;margin:15px auto 0;padding:10px;background:#d7d2ba;box-shadow:3px 5px 0 #a9ac8c,0 28px 50px #10291b80;transform:perspective(1300px) translateY(var(--lift)) rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(-1deg);border-radius:2px}
+.general-venue img{display:block;border-radius:1px}
+.swatches span{box-shadow:inset 0 2px 5px #fff6,0 6px 0 #152c2440,0 12px 16px #13291e50;transform:perspective(400px) rotateX(12deg);transition:transform .35s}
+.swatches span:hover{transform:perspective(400px) rotateX(0) translateY(-7px)}
+.rsvp-section .button{box-shadow:0 5px 0 #9c824f,0 15px 25px #12281c66;transition:transform .25s,box-shadow .25s}
+.rsvp-section .button:hover{transform:translateY(-3px);box-shadow:0 8px 0 #9c824f,0 20px 30px #12281c66}
+.rsvp-section .button:active{transform:translateY(3px);box-shadow:0 2px 0 #9c824f}
+.fx-paused .hero-photo,.fx-paused .memory,.fx-paused .general-venue,.fx-paused .wedding-calendar{--rx:0deg!important;--ry:0deg!important;--lift:0px!important}
+.fx-paused .fx-bloom{--bloom-y:0px!important}
+@media(max-width:640px){.hero-stage>.fx-bloom:first-child{width:240px;left:-125px;bottom:-65px;opacity:.8}.hero-stage>.fx-bloom:nth-child(2){width:230px;right:-135px;top:-85px}.invitation>.fx-bloom{width:230px;right:-160px;top:170px;opacity:.4}.rsvp-section>.fx-bloom{width:270px;left:-145px;bottom:-70px;opacity:.65}.letter-scene{width:184px;height:162px;margin-bottom:28px}.letter-envelope{height:102px}.general-venue{width:calc(100% - 44px);padding:6px}.wedding-calendar{padding:21px 8px 18px;gap:3px;max-width:calc(100% - 12px)}.wedding-calendar .date{width:32px;height:34px;line-height:34px}.hero-photo{box-shadow:2px 3px 0 #c6bda5,0 18px 30px #10251c88}}
+@media(prefers-reduced-motion:reduce){.hero-photo,.memory,.wedding-calendar,.general-venue{--rx:0deg!important;--ry:0deg!important;--lift:0px!important}.fx-bloom{--bloom-y:0px!important}.letter-scene{--unfold:1!important}.swatches span,.rsvp-section .button{transition:none!important}}
+@media(max-width:640px){.hero-stage>.fx-bloom:first-child{left:-65px;bottom:-45px}.hero-stage>.fx-bloom:nth-child(2){right:-105px;top:-35px}}
