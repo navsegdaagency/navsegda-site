@@ -64,3 +64,8 @@ document.querySelectorAll('[data-player]').forEach(link => link.addEventListener
   dialog.showModal();
 }));
 dialog.addEventListener('close', () => player.removeAttribute('src'));
+
+const topBar = document.querySelector('.top');
+const syncTopBar = () => topBar.classList.toggle('is-scrolled', window.scrollY > 24);
+window.addEventListener('scroll', syncTopBar, { passive: true });
+syncTopBar();
