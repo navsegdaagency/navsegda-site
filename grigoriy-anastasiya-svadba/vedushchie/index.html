@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Ведущие для Григория и Анастасии · НАВСЕГДА</title>
-<meta name="description" content="Четыре ведущих для свадьбы Григория и Анастасии 18 июля 2027. Видеовизитки, ориентиры по стоимости и условия пакетов.">
+<meta name="description" content="Шесть ведущих для свадьбы Григория и Анастасии 18 июля 2027. Видеовизитки, стоимость и состав пакетов.">
 <style>
 @font-face{font-family:Tilda;src:url('assets/TildaSans-VF.woff2') format('woff2');font-weight:300 700;font-display:swap}
 @font-face{font-family:January;src:url('assets/HelloJanuary.woff2') format('woff2');font-display:swap}
@@ -42,7 +42,7 @@ h2{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1;letter-spacing:-.045em;font-
 .lead{color:var(--muted);max-width:34rem;font-size:1.1rem}
 .budget{padding:1.15rem 1.35rem;border-radius:1rem;background:var(--deep);color:var(--cream)}
 .budget strong{display:block;font-weight:600;line-height:1.15;font-size:clamp(1.8rem,4vw,2.45rem);margin:.32rem 0;font-variant-numeric:tabular-nums}
-.offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
 .offer{display:grid;perspective:1200px;min-width:0}
 .card-inner{display:grid;min-height:clamp(420px,46vw,500px);position:relative;transform-style:preserve-3d;transition:transform .62s cubic-bezier(.22,.7,.25,1)}
 .offer[data-open] .card-inner{transform:rotateY(180deg)}
@@ -52,6 +52,11 @@ h2{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1;letter-spacing:-.045em;font-
 .front img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center 35%}
 .front::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#35070aea,rgba(53,7,10,.63) 26%,transparent 65%)}
 .front h3{margin:0;color:#ffefdb;font-size:clamp(1.95rem,4vw,2.7rem);text-shadow:0 2px 12px #2a1010}
+.favorite .card-face{border-color:#b8884e}
+.badge{padding:.37rem .72rem;border-radius:999px;background:#ffe7c6;color:#4e0002;font-size:.875rem;font-weight:700}
+.front .badge{position:absolute;top:1rem;left:1rem}
+.back .badge{margin-bottom:.55rem}
+.status{color:var(--muted);font-size:.875rem;font-weight:700;margin-bottom:.6rem}
 .front .pill{background:var(--cream);border:1px solid var(--cream);margin-top:.3rem}
 .back{transform:rotateY(180deg);background:var(--card);border-top:3px solid var(--bordo);padding:clamp(1.15rem,3vw,1.8rem);display:flex;flex-direction:column;align-items:flex-start}
 h3{font-size:clamp(1.6rem,3.8vw,2.2rem);line-height:1.06;font-weight:600;letter-spacing:-.035em;color:var(--deep);margin-bottom:1.05rem}
@@ -75,7 +80,8 @@ dialog::backdrop{background:#1b070ad9}
 footer{background:var(--deep);color:var(--cream);padding:1.35rem 0}
 footer .wrap{display:flex;justify-content:space-between;gap:.5rem 1.3rem;flex-wrap:wrap}
 footer strong{letter-spacing:.13em}
-@media(max-width:670px){.hero::before{background:linear-gradient(90deg,rgba(49,4,8,.91),rgba(56,6,10,.48)),linear-gradient(0deg,rgba(45,3,7,.66),transparent)}.section-head,.offers{grid-template-columns:1fr}.masthead{padding-top:1.3rem}.hero-copy{padding-top:4.7rem}.budget{max-width:none}}
+@media(max-width:960px){.offers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.hero::before{background:linear-gradient(90deg,rgba(49,4,8,.91),rgba(56,6,10,.48)),linear-gradient(0deg,rgba(45,3,7,.66),transparent)}.section-head,.offers{grid-template-columns:1fr}.masthead{padding-top:1.3rem}.hero-copy{padding-top:4.7rem}.budget{max-width:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card-inner{transition:none}}
 noscript p{margin:1rem 0}
 </style>
@@ -102,8 +108,8 @@ noscript p{margin:1rem 0}
   <div class="section-head">
     <div>
       <p class="eyebrow">Свадебный вечер</p>
-      <h2>Четыре ведущих на выбор</h2>
-      <p class="lead">Посмотрите видеовизитки и сравните, что входит в стоимость. Цены предварительные. Доступность и условия на 18 июля уточняем.</p>
+      <h2>Шесть ведущих на выбор</h2>
+      <p class="lead">Сравните видеовизитки и состав пакетов. В карточках отмечено, кто уже ответил по 18 июля и чьи условия ещё уточняем.</p>
     </div>
     <aside class="budget" aria-label="Бюджет по смете">
       <span>Ориентир по смете</span>
@@ -112,53 +118,84 @@ noscript p{margin:1rem 0}
     </aside>
   </div>
   <section class="offers" aria-label="Предложения ведущих">
+    <article class="offer favorite" aria-label="Артём Шевелёв"><div class="card-inner">
+      <div class="card-face front"><img src="assets/shevelev.jpg" alt="Артём Шевелёв" width="600" height="720"><span class="badge">Выбор команды НАВСЕГДА</span><h3>Артём Шевелёв</h3><button class="pill" type="button" aria-expanded="false" aria-controls="shevelev-info">Условия и видео</button></div>
+      <div class="card-face back" id="shevelev-info" inert>
+      <span class="badge">Выбор команды НАВСЕГДА</span>
+      <h3>Артём Шевелёв</h3>
+      <p class="status">Уточняем доступность на 18 июля</p>
+      <p class="price">150&nbsp;000&nbsp;₽</p>
+      <p class="basis">Предварительно, ведущий и диджей</p>
+      <dl>
+        <div><dt>Почему рекомендуем</dt><dd>Наш фаворит по опыту работы с парами. В отзывах о нём отмечают ведение и внимательный подход к паре.</dd></div>
+        <div><dt>Церемония</dt><dd>Вариант с церемонией — ориентир 160&nbsp;000&nbsp;₽. Состав уточняем.</dd></div>
+      </dl>
+      <div class="card-actions"><a class="pill video-link" href="https://disk.yandex.ru/d/AtMJwpULm-7G1A/%D0%92%D0%B8%D0%B4%D0%B5%D0%BE/2%20%D0%A1%D0%B2%D0%B0%D0%B4%D1%8C%D0%B1%D0%B0%20%D1%88%D0%BE%D1%83%D1%80%D0%B8%D0%BB.mp4" target="_blank" rel="noopener noreferrer" aria-label="Смотреть свадебный шоурил Артёма Шевелёва">Смотреть видео</a><button type="button" class="text-button">К фото</button></div>
+      </div></div></article>
     <article class="offer" aria-label="Михаил Савинков"><div class="card-inner">
       <div class="card-face front"><img src="assets/savinkov.jpg" alt="Михаил Савинков" width="600" height="720"><h3>Михаил Савинков</h3><button class="pill" type="button" aria-expanded="false" aria-controls="savinkov-info">Условия и видео</button></div>
       <div class="card-face back" id="savinkov-info" inert>
       <h3>Михаил Савинков</h3>
-      <p class="price">140&nbsp;000&nbsp;₽</p>
-      <p class="basis">Ориентир по тарифу выходного дня</p>
+      <p class="status">Сообщил, что свободен 18 июля</p>
+      <p class="price">150&nbsp;000&nbsp;₽</p>
+      <p class="basis">Стоимость по ответу ведущего</p>
       <dl>
-        <div><dt>Диджей</dt><dd>Входит в пакет</dd></div>
-        <div><dt>Уточняем</dt><dd>Длительность и условия пакета на 18 июля</dd></div>
+        <div><dt>Пакет</dt><dd>Ведущий — 6 часов, диджей — 7 часов</dd></div>
+        <div><dt>Церемония</dt><dd>Выездная церемония входит</dd></div>
       </dl>
-      <div class="card-actions"><a class="pill video-link" href="https://disk.yandex.ru/i/Fk8b0r8V9ZwEIg" target="_blank" rel="noopener noreferrer" aria-label="Смотреть видеовизитку Михаила Савинкова">Смотреть видео</a><button type="button" class="text-button">К фото</button></div>
+      <div class="card-actions"><a class="pill video-link" href="https://kinescope.io/mv7vos3bToWczyfc5nTkJ2" target="_blank" rel="noopener noreferrer" data-player="https://kinescope.io/embed/a6075a37-850c-46fd-bc4e-2c517f8aefb9" aria-label="Смотреть видеовизитку Михаила Савинкова">Смотреть видео</a><button type="button" class="text-button">К фото</button></div>
       </div></div></article>
     <article class="offer" aria-label="Тёма Родионов"><div class="card-inner">
       <div class="card-face front"><img src="assets/rodionov.jpg" alt="Тёма Родионов" width="600" height="720"><h3>Тёма Родионов</h3><button class="pill" type="button" aria-expanded="false" aria-controls="rodionov-info">Условия и видео</button></div>
       <div class="card-face back" id="rodionov-info" inert>
       <h3>Тёма Родионов</h3>
-      <p class="price">До 130&nbsp;000&nbsp;₽</p>
-      <p class="basis">Предварительный ориентир за ведение</p>
+      <p class="status">Сообщил, что свободен 18 июля</p>
+      <p class="price">150&nbsp;000&nbsp;₽</p>
+      <p class="basis">Ведущий, диджей и церемония</p>
       <dl>
-        <div><dt>Диджей</dt><dd>Уточняем, входит ли в пакет</dd></div>
-        <div><dt>Уточняем</dt><dd>Точную стоимость и длительность</dd></div>
+        <div><dt>Оборудование</dt><dd>Аренда отдельно — 20&nbsp;000&nbsp;₽</dd></div>
+        <div><dt>С арендой</dt><dd>170&nbsp;000&nbsp;₽, на 20&nbsp;000&nbsp;₽ выше ориентира</dd></div>
       </dl>
-      <div class="card-actions"><a class="pill video-link" href="https://kinescope.io/2M1zdtYvccmVjur6BNantk" target="_blank" rel="noopener noreferrer" data-player="https://kinescope.io/embed/0e61f613-70fb-4e8a-936c-b1982ad0cd0d" aria-label="Смотреть свадебный шоурил Тёмы Родионова">Смотреть видео</a><button type="button" class="text-button">К фото</button></div>
+      <div class="card-actions"><a class="pill video-link" href="https://kinescope.io/aj8XPSDV59Da5ZNXsEkiUb" target="_blank" rel="noopener noreferrer" data-player="https://kinescope.io/embed/4b6a8af9-7904-40ee-805f-f33ea547868e" aria-label="Смотреть свадебное видео Тёмы Родионова">Смотреть видео</a><button type="button" class="text-button">К фото</button></div>
       </div></div></article>
     <article class="offer" aria-label="Борис Третьяк"><div class="card-inner">
       <div class="card-face front"><img src="assets/tretyak.jpg" alt="Борис Третьяк" width="600" height="720" loading="lazy"><h3>Борис Третьяк</h3><button class="pill" type="button" aria-expanded="false" aria-controls="tretyak-info">Условия и видео</button></div>
       <div class="card-face back" id="tretyak-info" inert>
       <h3>Борис Третьяк</h3>
-      <p class="price">135&nbsp;000–150&nbsp;000&nbsp;₽</p>
-      <p class="basis">Базовый тариф и тариф на востребованные даты</p>
+      <p class="status">Сообщил, что свободен 18 июля</p>
+      <p class="price">150&nbsp;000&nbsp;₽</p>
+      <p class="basis">Стоимость по ответу ведущего</p>
       <dl>
-        <div><dt>Диджей</dt><dd>Уточняем, входит ли в пакет</dd></div>
-        <div><dt>Уточняем</dt><dd>Какой тариф применяется 18 июля</dd></div>
+        <div><dt>Церемония</dt><dd>Выездная церемония входит</dd></div>
+        <div><dt>Дополнительно</dt><dd>Оборудование рассчитывается отдельно. Диджея уточняем.</dd></div>
       </dl>
       <div class="card-actions"><a class="pill video-link" href="https://kinescope.io/tKww3jhsCCCWua8qydFM38" target="_blank" rel="noopener noreferrer" data-player="https://kinescope.io/embed/e0ba8884-84a2-45a1-ba00-d19423a9f527" aria-label="Смотреть шоурил Бориса Третьяка">Смотреть видео</a><button type="button" class="text-button">К фото</button></div>
       </div></div></article>
-    <article class="offer" aria-label="Артём Шевелёв"><div class="card-inner">
-      <div class="card-face front"><img src="assets/shevelev.jpg" alt="Артём Шевелёв" width="600" height="720" loading="lazy"><h3>Артём Шевелёв</h3><button class="pill" type="button" aria-expanded="false" aria-controls="shevelev-info">Условия и видео</button></div>
-      <div class="card-face back" id="shevelev-info" inert>
-      <h3>Артём Шевелёв</h3>
-      <p class="price">150&nbsp;000&nbsp;₽</p>
-      <p class="basis">Ведущий и диджей</p>
+    <article class="offer" aria-label="Даня Залесский"><div class="card-inner">
+      <div class="card-face front"><img src="assets/zalessky.webp" alt="Даня Залесский" width="576" height="866" loading="lazy"><h3>Даня Залесский</h3><button class="pill" type="button" aria-expanded="false" aria-controls="zalessky-info">Условия и видео</button></div>
+      <div class="card-face back" id="zalessky-info" inert>
+      <h3>Даня Залесский</h3>
+      <p class="status">Уточняем доступность на 18 июля</p>
+      <p class="price">130&nbsp;000&nbsp;₽</p>
+      <p class="basis">Предварительно, ведение без церемонии</p>
       <dl>
-        <div><dt>Диджей</dt><dd>Входит в пакет за 150&nbsp;000&nbsp;₽</dd></div>
-        <div><dt>Церемония</dt><dd>Ориентир за вариант с церемонией — 160&nbsp;000&nbsp;₽. Состав уточняем.</dd></div>
+        <div><dt>Церемония</dt><dd>Ориентир за вариант с церемонией — 140&nbsp;000&nbsp;₽</dd></div>
+        <div><dt>Диджей</dt><dd>Уточняем, входит ли в пакет</dd></div>
       </dl>
-      <div class="card-actions"><a class="pill video-link" href="https://disk.yandex.ru/d/AtMJwpULm-7G1A/%D0%92%D0%B8%D0%B4%D0%B5%D0%BE/2%20%D0%A1%D0%B2%D0%B0%D0%B4%D1%8C%D0%B1%D0%B0%20%D1%88%D0%BE%D1%83%D1%80%D0%B8%D0%BB.mp4" target="_blank" rel="noopener noreferrer" aria-label="Смотреть свадебный шоурил Артёма Шевелёва">Смотреть видео</a><button type="button" class="text-button">К фото</button></div>
+      <div class="card-actions"><a class="pill video-link" href="https://youtu.be/fesAh8TxGzc" target="_blank" rel="noopener noreferrer" aria-label="Смотреть свадебный шоурил Дани Залесского">Смотреть видео</a><button type="button" class="text-button">К фото</button></div>
+      </div></div></article>
+    <article class="offer" aria-label="Евгений Куприянов"><div class="card-inner">
+      <div class="card-face front"><img src="assets/kupriyanov.jpg" alt="Евгений Куприянов" width="320" height="320" loading="lazy"><h3>Евгений Куприянов</h3><button class="pill" type="button" aria-expanded="false" aria-controls="kupriyanov-info">Условия и видео</button></div>
+      <div class="card-face back" id="kupriyanov-info" inert>
+      <h3>Евгений Куприянов</h3>
+      <p class="status">Уточняем доступность на 18 июля</p>
+      <p class="price">От 130&nbsp;000&nbsp;₽</p>
+      <p class="basis">Предварительно, ведущий и диджей</p>
+      <dl>
+        <div><dt>Ведение</dt><dd>100&nbsp;000&nbsp;₽ по тарифу выходного дня</dd></div>
+        <div><dt>Диджей</dt><dd>От 30&nbsp;000&nbsp;₽. Длительность и оборудование уточняем.</dd></div>
+      </dl>
+      <div class="card-actions"><a class="pill video-link" href="https://rutube.ru/video/666e4013cea787ea3ce7bbb780b53b8b/" target="_blank" rel="noopener noreferrer" data-player="https://rutube.ru/play/embed/666e4013cea787ea3ce7bbb780b53b8b/" aria-label="Смотреть свадебный шоурил Евгения Куприянова">Смотреть видео</a><button type="button" class="text-button">К фото</button></div>
       </div></div></article>
   </section>
   <p class="next"><strong>Кто вам откликнулся?</strong> Напишите нам в рабочий чат, какие видеовизитки понравились. Сверим доступность, часы работы и полную стоимость пакета по вашим фаворитам.</p>
