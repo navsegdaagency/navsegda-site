@@ -49,8 +49,6 @@
       "ceremony",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -107,7 +105,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -162,7 +159,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -218,7 +214,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -273,8 +268,6 @@
     "reserves": [
       "tech"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "Стоимость на конкретную дату, минимальный заказ и комплектация требуют подтверждения. ",
     "facts": [
       "300 м² — зал по сайту",
@@ -337,7 +330,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 300000.0,
     "notes": "",
     "facts": []
@@ -396,7 +388,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 450000.0,
     "notes": "",
     "facts": []
@@ -456,8 +447,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -512,7 +501,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -531,7 +519,7 @@
     ],
     "image": "/assets/img/venues-expansion/ostrov-lyubvi.webp",
     "status": "reference",
-    "period": "Пример с опубликованным кейтерингом от 6 000 ₽/гость; аренда неизвестна",
+    "period": "Пример с опубликованным кейтерингом от по индивидуальному расчёту/гость; аренда неизвестна",
     "groups": [
       [
         "Площадка, питание, сервис и алкогольные сборы",
@@ -572,7 +560,6 @@
       "welcome"
     ],
     "refundable": 30000,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -629,7 +616,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 250000.0,
     "notes": "",
     "facts": []
@@ -687,7 +673,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 450000.0,
     "notes": "",
     "facts": []
@@ -745,7 +730,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 600000.0,
     "notes": "",
     "facts": []
@@ -803,7 +787,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 500000.0,
     "notes": "",
     "facts": []
@@ -861,7 +844,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 900000.0,
     "notes": "",
     "facts": []
@@ -917,7 +899,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -974,7 +955,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -1032,7 +1012,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 200000.0,
     "notes": "",
     "facts": []
@@ -1092,8 +1071,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -1154,8 +1131,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -1216,8 +1191,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -1275,7 +1248,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 500000.0,
     "notes": "",
     "facts": []
@@ -1333,7 +1305,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 220000.0,
     "notes": "",
     "facts": []
@@ -1390,7 +1361,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 250000.0,
     "notes": "",
     "facts": []
@@ -1449,7 +1419,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 120000.0,
     "notes": "",
     "facts": []
@@ -1508,7 +1477,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 110000.0,
     "notes": "",
     "facts": []
@@ -1567,7 +1535,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 120000.0,
     "notes": "",
     "facts": []
@@ -1625,7 +1592,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -1683,7 +1649,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 500000.0,
     "notes": "",
     "facts": []
@@ -1742,7 +1707,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 150000.0,
     "notes": "",
     "facts": []
@@ -1800,7 +1764,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 100000.0,
     "notes": "",
     "facts": []
@@ -1857,8 +1820,6 @@
       "minimum",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -1915,7 +1876,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 350000.0,
     "notes": "",
     "facts": []
@@ -1971,7 +1931,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 300000.0,
     "notes": "",
     "facts": []
@@ -2029,7 +1988,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 400000.0,
     "notes": "",
     "facts": []
@@ -2082,8 +2040,6 @@
     "reserves": [
       "tech"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "Стоимость на конкретную дату, минимальный заказ и комплектация требуют подтверждения. ",
     "facts": [
       "110 м² — площадь зала",
@@ -2146,7 +2102,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 300000.0,
     "notes": "",
     "facts": []
@@ -2205,8 +2160,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -2263,7 +2216,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 240000.0,
     "notes": "",
     "facts": []
@@ -2323,7 +2275,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 200000.0,
     "notes": "",
     "facts": []
@@ -2384,7 +2335,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 220000.0,
     "notes": "",
     "facts": []
@@ -2443,8 +2393,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -2503,7 +2451,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 160000.0,
     "notes": "",
     "facts": []
@@ -2562,8 +2509,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -2621,8 +2566,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -2680,8 +2623,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -2740,8 +2681,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -2797,7 +2736,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -2853,7 +2791,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -2912,7 +2849,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 200000.0,
     "notes": "",
     "facts": []
@@ -2967,8 +2903,6 @@
       "minimum",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -3022,8 +2956,6 @@
       "ceremony",
       "minimum"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "В исходном расчёте база сервиса требует проверки: для планирования заложен сервис 17% от банкета и резервного welcome. Сумму старого расчёта не переносим без проверки арифметики.",
     "facts": []
   },
@@ -3080,7 +3012,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 450000.0,
     "notes": "",
     "facts": []
@@ -3139,8 +3070,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -3196,7 +3125,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 200000.0,
     "notes": "",
     "facts": []
@@ -3251,8 +3179,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -3305,8 +3231,6 @@
       "minimum",
       "tech"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": [
       "200 м² — по текущему сайту",
@@ -3365,7 +3289,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -3420,7 +3343,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -3475,8 +3397,6 @@
       "minimum",
       "tech"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": [
       "160 м² — по текущему сайту",
@@ -3536,7 +3456,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -3593,7 +3512,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -3650,7 +3568,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -3707,7 +3624,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 300000.0,
     "notes": "",
     "facts": []
@@ -3763,7 +3679,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -3820,7 +3735,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 200000.0,
     "notes": "",
     "facts": []
@@ -3875,7 +3789,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -3930,8 +3843,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -3990,8 +3901,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -4046,7 +3955,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -4103,7 +4011,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 250000.0,
     "notes": "",
     "facts": []
@@ -4162,7 +4069,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 200000.0,
     "notes": "",
     "facts": []
@@ -4220,7 +4126,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 200000.0,
     "notes": "",
     "facts": []
@@ -4279,7 +4184,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 100000.0,
     "notes": "",
     "facts": []
@@ -4337,7 +4241,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 150000.0,
     "notes": "",
     "facts": []
@@ -4395,7 +4298,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 150000.0,
     "notes": "",
     "facts": []
@@ -4454,7 +4356,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 150000.0,
     "notes": "",
     "facts": []
@@ -4511,7 +4412,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 300000.0,
     "notes": "",
     "facts": []
@@ -4568,7 +4468,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 400000.0,
     "notes": "",
     "facts": []
@@ -4625,7 +4524,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 400000.0,
     "notes": "",
     "facts": []
@@ -4682,7 +4580,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 500000.0,
     "notes": "",
     "facts": []
@@ -4739,7 +4636,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 350000.0,
     "notes": "",
     "facts": []
@@ -4795,7 +4691,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 1500000.0,
     "notes": "",
     "facts": []
@@ -4852,7 +4747,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 550000.0,
     "notes": "",
     "facts": []
@@ -4908,7 +4802,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -4966,7 +4859,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 280000.0,
     "notes": "",
     "facts": []
@@ -5025,7 +4917,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 800000.0,
     "notes": "",
     "facts": []
@@ -5081,7 +4972,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -5138,8 +5028,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -5194,8 +5082,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -5249,8 +5135,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -5309,8 +5193,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -5369,8 +5251,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -5428,8 +5308,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -5488,8 +5366,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -5547,8 +5423,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -5604,7 +5478,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 500000.0,
     "notes": "",
     "facts": []
@@ -5661,7 +5534,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 500000.0,
     "notes": "",
     "facts": []
@@ -5716,7 +5588,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -5771,7 +5642,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -5825,7 +5695,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -5881,7 +5750,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -5939,7 +5807,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -5997,7 +5864,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -6054,7 +5920,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -6111,7 +5976,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -6170,8 +6034,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -6231,7 +6093,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 140000.0,
     "notes": "",
     "facts": []
@@ -6292,8 +6153,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -6353,8 +6212,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -6413,8 +6270,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -6473,8 +6328,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -6529,7 +6382,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -6585,7 +6437,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -6642,7 +6493,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -6698,7 +6548,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -6754,8 +6603,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -6810,8 +6657,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -6867,7 +6712,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -6923,7 +6767,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -6977,7 +6820,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -7033,7 +6875,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -7090,7 +6931,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -7147,7 +6987,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -7204,7 +7043,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -7259,7 +7097,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -7315,7 +7152,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -7374,8 +7210,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -7433,8 +7267,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -7492,8 +7324,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -7551,8 +7381,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -7610,8 +7438,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -7670,8 +7496,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -7729,8 +7553,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -7790,8 +7612,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -7850,8 +7670,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -7909,8 +7727,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -7967,7 +7783,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 200000.0,
     "notes": "",
     "facts": []
@@ -8024,7 +7839,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -8082,7 +7896,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
     "source_deposit": 0.0,
     "notes": "",
     "facts": []
@@ -8139,8 +7952,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -8196,8 +8007,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -8205,7 +8014,6 @@
     "slug": "casa-picassa-kandinsky",
     "name": "Лофт «Кандинский»",
     "guests": 50,
-    "capacity": null,
     "kind": "Площадка",
     "formats": [],
     "image": "/ploshchadki/casa-picassa-kandinsky/img/00.webp",
@@ -8253,8 +8061,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -8262,7 +8068,6 @@
     "slug": "exit-loft",
     "name": "Exit Loft",
     "guests": 50,
-    "capacity": null,
     "kind": "Площадка",
     "formats": [],
     "image": "/ploshchadki/exit-loft/img/00.webp",
@@ -8310,8 +8115,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -8319,7 +8122,6 @@
     "slug": "les-event-house",
     "name": "Les Event House",
     "guests": 50,
-    "capacity": null,
     "kind": "Площадка",
     "formats": [],
     "image": "/ploshchadki/les-event-house/img/00.webp",
@@ -8362,8 +8164,6 @@
       "corkage",
       "tech"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -8371,7 +8171,6 @@
     "slug": "quattro-space",
     "name": "Quattro Space, конференц-зал",
     "guests": 50,
-    "capacity": null,
     "kind": "Площадка",
     "formats": [],
     "image": "/ploshchadki/quattro-space/img/00.webp",
@@ -8419,8 +8218,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -8428,7 +8225,6 @@
     "slug": "soyuz-hall-bolshoy-zal",
     "name": "Союз Холл, Большой зал",
     "guests": 50,
-    "capacity": null,
     "kind": "Площадка",
     "formats": [],
     "image": "/ploshchadki/soyuz-hall-bolshoy-zal/img/00.webp",
@@ -8476,8 +8272,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -8485,7 +8279,6 @@
     "slug": "wtc-continental",
     "name": "Зал Континенталь",
     "guests": 50,
-    "capacity": null,
     "kind": "Площадка",
     "formats": [],
     "image": "/ploshchadki/wtc-continental/img/00.webp",
@@ -8533,8 +8326,6 @@
       "tech",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -8542,7 +8333,6 @@
     "slug": "sherwood",
     "name": "Шервуд",
     "guests": 50,
-    "capacity": null,
     "kind": "Площадка",
     "formats": [
       "wedding"
@@ -8588,8 +8378,6 @@
       "minimum",
       "welcome"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "",
     "facts": []
   },
@@ -8597,7 +8385,6 @@
     "slug": "babin-dvor",
     "name": "Бабин Двор",
     "guests": 50,
-    "capacity": null,
     "kind": "Площадка",
     "formats": [
       "wedding"
@@ -8643,8 +8430,6 @@
       "minimum",
       "service"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "Расчёт условный: исторический пакет объединял питание, фуршет и размещение, поэтому его нельзя считать текущим тарифом банкета или переносить между залами. Заложен консервативный резерв; состав пакета, сервис, размещение и конкретный зал проверим отдельно.",
     "facts": []
   },
@@ -8652,7 +8437,6 @@
     "slug": "usadba-grebnevo-pushkin",
     "name": "Пушкинъ · усадьба Гребнево",
     "guests": 50,
-    "capacity": null,
     "kind": "Оранжерея",
     "formats": [
       "wedding"
@@ -8693,16 +8477,13 @@
     "total": 1745000,
     "expanded": 1925000,
     "reserves": [],
-    "refundable": null,
-    "source_deposit": null,
-    "notes": "Пробковый сбор 500 ₽/гость и единый пакет света и звука 190 000 ₽ учтены один раз. Сервис 15% оставлен плановым резервом до письменного подтверждения. Работа технического специалиста и отдельная техника церемонии не считаются автоматически включёнными.",
+    "notes": "Пробковый сбор по индивидуальному расчёту/гость и единый пакет света и звука по индивидуальному расчёту учтены один раз. Сервис 15% оставлен плановым резервом до письменного подтверждения. Работа технического специалиста и отдельная техника церемонии не считаются автоматически включёнными.",
     "facts": []
   },
   {
     "slug": "usadba-grebnevo-lermontov",
     "name": "Лермонтов · усадьба Гребнево",
     "guests": 50,
-    "capacity": null,
     "kind": "Оранжерея",
     "formats": [
       "wedding"
@@ -8743,16 +8524,13 @@
     "total": 1740000,
     "expanded": 1920000,
     "reserves": [],
-    "refundable": null,
-    "source_deposit": null,
-    "notes": "Пробковый сбор 500 ₽/гость и единый пакет света и звука 190 000 ₽ учтены один раз. Сервис 15% оставлен плановым резервом до письменного подтверждения. Работа технического специалиста и отдельная техника церемонии не считаются автоматически включёнными.",
+    "notes": "Пробковый сбор по индивидуальному расчёту/гость и единый пакет света и звука по индивидуальному расчёту учтены один раз. Сервис 15% оставлен плановым резервом до письменного подтверждения. Работа технического специалиста и отдельная техника церемонии не считаются автоматически включёнными.",
     "facts": []
   },
   {
     "slug": "solnechny-bereg-mys",
     "name": "Мыс · Солнечный берег",
     "guests": 50,
-    "capacity": null,
     "kind": "Веранда",
     "formats": [
       "wedding"
@@ -8793,8 +8571,6 @@
     "total": 1435000,
     "expanded": 1615000,
     "reserves": [],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "Стоимость на конкретную дату, минимальный заказ и комплектация требуют подтверждения. Для «Мыса» и «Ривьеры» в расчёте оставлен более высокий ориентир агентства: расхождение с публичным сайтом не считаем скидкой.",
     "facts": [
       "252 м² — веранда по сайту",
@@ -8807,7 +8583,6 @@
     "slug": "solnechny-bereg-riviera",
     "name": "Ривьера · Солнечный берег",
     "guests": 50,
-    "capacity": null,
     "kind": "Веранда",
     "formats": [
       "wedding"
@@ -8848,8 +8623,6 @@
     "total": 1435000,
     "expanded": 1615000,
     "reserves": [],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "Стоимость на конкретную дату, минимальный заказ и комплектация требуют подтверждения. Для «Мыса» и «Ривьеры» в расчёте оставлен более высокий ориентир агентства: расхождение с публичным сайтом не считаем скидкой.",
     "facts": [
       "288 м² — стеклянная веранда",
@@ -8862,7 +8635,6 @@
     "slug": "solnechny-bereg-sosnovyy-bor",
     "name": "Сосновый Бор · Солнечный берег",
     "guests": 50,
-    "capacity": null,
     "kind": "Оранжерея",
     "formats": [
       "wedding"
@@ -8905,12 +8677,10 @@
     "reserves": [
       "tech"
     ],
-    "refundable": null,
-    "source_deposit": null,
     "notes": "Стоимость на конкретную дату, минимальный заказ и комплектация требуют подтверждения. ",
     "facts": [
       "260 м² — площадь по присланным условиям",
-      "Банкет + фуршет — 7 700 ₽ + сервис 15%",
+      "Банкет + фуршет — по индивидуальному расчёту + сервис 15%",
       "Свои напитки — без пробкового сбора",
       "Лесной фон — на предоставленных изображениях"
     ]
