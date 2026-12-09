@@ -151,9 +151,7 @@
             ]
           }
         },
-        {
-          "p": "Как расписать свой вечер по минутам — <a href='/blog/tayming-meropriyatiya/'>«Тайминг мероприятия»</a> и <a href='/blog/tayming-novogodnego-korporativa-po-chasam/'>«Тайминг новогоднего корпоратива по часам»</a>."
-        }
+        {}
       ]
     },
     {
@@ -213,7 +211,6 @@
   ],
   "related": [
     "tayming-meropriyatiya",
-    "tayming-novogodnego-korporativa-po-chasam",
     "kak-uvelichit-yavku-na-korporativ",
     "korporativ-v-pyatnicu-ili-subbotu-chto-luchshe"
   ]
