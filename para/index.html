@@ -170,7 +170,7 @@ var KAB = (function(){
     if(opt.key) h['X-Kab-Key'] = opt.key;
     if(opt.session) h['X-Kab-Session'] = opt.session;
     if(opt.who) h['X-Kab-Who'] = encodeURIComponent(opt.who);
-    return fetch(API + path, {method: opt.method || 'GET', headers: h, body: opt.body !== undefined ? JSON.stringify(opt.body) : undefined, cache: 'no-store'})
+    return fetch(API + path, {method: opt.method || 'GET', headers: h, body: opt.body !== undefined ? JSON.stringify(opt.body) : undefined, cache: 'no-store', keepalive:!!opt.keepalive})
       .catch(function(){ var e = new Error(NET); e.net = true; throw e; })
       .then(function(r){
         return r.text().then(function(t){
@@ -302,7 +302,19 @@ function teamCard(){
   h += '<p class="sm mu" style="margin:8px 0 0">Телефон: ' + esc(t.phone || K.PHONE) + '</p></div>';
   return h;
 }
-function ivPct(){ return ((D.interview || {}).percent) || 0; }
+var IV_VERSION = 'concept_v1';
+var IV_IDS = ['story', 'special_moments', 'unique_details', 'similarities_differences', 'ideal_day', 'inspiration', 'atmosphere', 'visual_wishes', 'guests', 'do_not_want'].map(function(id){ return IV_VERSION + '_' + id; });
+function ivQuestions(){
+  var iv = D.interview || {}, all = [];
+  if(iv.version !== IV_VERSION) return [];
+  (iv.schema || []).forEach(function(s){ all = all.concat(s.q || []); });
+  return IV_IDS.map(function(id){ return all.filter(function(q){ return q.id === id; })[0]; }).filter(Boolean);
+}
+function ivPct(){
+  var iv = D.interview || {}, A = iv.answers || {};
+  if(iv.version !== IV_VERSION) return 0;
+  return IV_IDS.filter(function(id){ return typeof A[id] === 'string' && A[id].trim(); }).length * 10;
+}
 // Текст подборки из Telegram: ссылки [текст](url) и голые https:// становятся кликабельными
 function rich(t){
   var out = '', re = /\[([^\]\n]{1,200})\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s<>()]+[^\s<>().,!?;:»"'])/g, last = 0, m;
@@ -334,44 +346,92 @@ function offerCard(o){
       '<form class="oform" data-offer="' + esc(o.id) + '" style="margin-top:10px"><div class="field"><label for="or_' + esc(o.id) + '">Кто понравился?</label><textarea id="or_' + esc(o.id) + '" rows="2" maxlength="1000" placeholder="Например: понравились Алексей и Мария, хотим созвониться с обоими"></textarea></div><button class="btn pr sm" type="submit">Отправить реализатору</button></form>') + '</div>';
 }
 function interview(){
-  var iv = D.interview || {}, A = iv.answers || {}, sch = iv.schema || [], ap = ivPct();
+  var iv = D.interview || {}, A = iv.answers || {}, qs = ivQuestions(), ap = ivPct();
   var known = [['Имена', D.names], ['Дата', D.date ? K.fmtDate(D.date) : ''], ['Площадка', D.venue], ['Гостей', D.guests]].filter(function(x){ return x[1]; });
-  var h = '<div class="card"><h3>Интервью пары · ' + ap + '%</h3><div class="prog" style="margin-bottom:10px"><i style="width:' + Math.min(100, ap) + '%"></i></div>' +
-    '<p class="sm mu" style="margin:0">Заполните один раз - ответы получат ведущий, фотограф, видеограф и вся команда. Сохраняется само, можно заполнять частями.</p>' +
+  if(qs.length !== IV_IDS.length) return '<div class="card"><h3>Ваша история — основа свадьбы</h3><p role="alert">Не удалось загрузить актуальные вопросы. Ваши сохранённые ответы остаются в кабинете.</p><button class="btn pr" type="button" data-iv-reload>Попробовать ещё раз</button></div>';
+  var h = '<div class="card"><h3>Ваша история — основа свадьбы</h3>' +
+    '<p>Хотим познакомиться с вами поближе, чтобы придумать свадьбу, в которой вы узнаете себя. Отвечайте свободно: можно коротко, с юмором, историями и ссылками. Здесь нет правильных ответов!</p>' +
+    '<p class="sm">Заполняйте вместе — если ваши ответы отличаются, нам интересно услышать обоих.</p>' +
+    '<p class="sm mu">Это первое интервью для знакомства с организатором, разработки концепции свадьбы и брифа ведущему. Ответы сохраняются автоматически — можно заполнять частями.</p>' +
+    '<div class="row sb sm" style="margin-bottom:4px"><span>Заполнено</span><b id="ivProgressText">' + ap + '%</b></div><div class="prog" style="margin-bottom:10px"><i style="width:' + ap + '%"></i></div>' +
     (known.length ? '<div class="kv" style="margin-top:10px">' + known.map(function(x){ return '<b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span>'; }).join('') + '</div><p class="sm mu" style="margin:6px 0 0">Это мы уже знаем - заново писать не нужно. Если что-то не так, напишите реализатору.</p>' : '') +
-    '<p class="sm" id="ivState" style="margin:8px 0 0" aria-live="polite"></p></div>';
-  sch.forEach(function(s){
-    h += '<div class="card" style="margin-top:12px"><h3>' + esc(s.t) + '</h3><p class="sm mu" style="margin:-4px 0 10px">' + esc(s.sub) + '</p>' + s.q.map(function(q){
-      var v = A[q.id], id = 'iv_' + q.id;
-      if(q.ty === 'chips' || q.ty === 'radio'){
-        var sel = q.ty === 'chips' ? [].concat(v || []) : [v];
-        return '<div class="field"><span class="lbl" id="' + id + '">' + esc(q.l) + '</span><div class="chips" role="group" aria-labelledby="' + id + '">' + (q.o || []).map(function(o){
-          return '<button class="chip" type="button" data-iv="' + esc(q.id) + '" data-ty="' + q.ty + '" data-v="' + esc(o) + '" aria-pressed="' + (sel.indexOf(o) >= 0) + '">' + esc(o) + '</button>'; }).join('') + '</div></div>';
-      }
-      var tag = q.ty === 'area' ? '<textarea id="' + id + '" rows="3" maxlength="3000" data-iv="' + esc(q.id) + '"' + (q.hint ? ' placeholder="' + esc(q.hint) + '"' : '') + '>' + esc(v || '') + '</textarea>'
-        : '<input id="' + id + '" maxlength="300" data-iv="' + esc(q.id) + '" value="' + esc(v || '') + '"' + (q.hint ? ' placeholder="' + esc(q.hint) + '"' : '') + '>';
-      return '<div class="field"><label for="' + id + '">' + esc(q.l) + '</label>' + tag + '</div>';
-    }).join('') + '</div>';
-  });
-  var w = D.wishes || [];
-  h += '<div class="card" style="margin-top:12px"><h3>Пожелания и изменения</h3><p class="sm mu">Всё, что напишете здесь, сразу видит реализатор.</p><div class="feed">' +
-    (w.length ? w.slice().reverse().map(function(x){ return '<div class="ev"><span aria-hidden="true">💬</span><span style="min-width:0"><span class="pre">' + esc(x.text) + '</span>' + (x.at ? '<br><time>' + esc(x.at) + '</time>' : '') + '</span></div>'; }).join('') : '<p class="mu sm" style="margin:0">Пока ничего не написали.</p>') + '</div>' +
-    '<form id="wishForm" style="margin-top:12px"><div class="field"><label for="wish">Новое пожелание</label><textarea id="wish" rows="3" maxlength="1000" placeholder="Например: хотим холодные фонтаны на первый танец"></textarea></div><button class="btn pr" type="submit">Отправить</button></form></div>';
+    (iv.legacy_available ? '<p class="sm mu">Ответы из прежней анкеты сохранены у организатора. Здесь — новое короткое интервью.</p>' : '') +
+    '<div class="sm" id="ivState" style="margin:8px 0 0" role="status" aria-live="polite">' + ivStateHtml() + '</div></div>';
+  h += qs.map(function(q, i){
+    var id = 'iv_' + q.id;
+    return '<div class="card" style="margin-top:12px"><div class="field" style="margin:0"><label for="' + id + '">' + (i + 1) + '. ' + esc(q.l) + '</label>' +
+      (q.hint ? '<p id="' + id + '_hint" class="sm mu" style="margin:0 0 8px">' + esc(q.hint) + '</p>' : '') +
+      '<textarea id="' + id + '" rows="4" maxlength="3000" data-iv="' + esc(q.id) + '"' + (q.hint ? ' aria-describedby="' + id + '_hint"' : '') + (IVSUBMIT ? ' disabled' : '') + '>' + esc(A[q.id] || '') + '</textarea></div></div>';
+  }).join('');
+  h += '<div class="card" style="margin-top:12px"><p class="sm mu" style="margin:0 0 10px">Черновик уже доступен организатору. Когда ответите на все 10 вопросов, передайте готовое интервью. После изменений его можно передать повторно.</p><button id="ivSubmit" class="btn pr" type="button" data-iv-submit' + (ap < 100 || IVSUBMIT ? ' disabled' : '') + '>Передать организатору</button><p id="ivSubmitted" class="sm" style="margin:8px 0 0" aria-live="polite">' + ivSubmittedText() + '</p></div>';
   return h;
 }
+function wishesCard(){
+  var w = D.wishes || [];
+  return '<div class="card" style="margin-top:12px"><h3>Пожелания и изменения</h3><p class="sm mu">Всё, что напишете здесь, сразу видит реализатор.</p><div class="feed">' +
+    (w.length ? w.slice().reverse().map(function(x){ return '<div class="ev"><span aria-hidden="true">💬</span><span style="min-width:0"><span class="pre">' + esc(x.text) + '</span>' + (x.at ? '<br><time>' + esc(x.at) + '</time>' : '') + '</span></div>'; }).join('') : '<p class="mu sm" style="margin:0">Пока ничего не написали.</p>') + '</div>' +
+    '<form id="wishForm" style="margin-top:12px"><div class="field"><label for="wish">Новое пожелание</label><textarea id="wish" rows="3" maxlength="1000" placeholder="Например: хотим холодные фонтаны на первый танец"></textarea></div><button class="btn pr" type="submit">Отправить</button></form></div>';
+}
 // автосохранение интервью: копим изменения и отправляем через секунду тишины
-var IVQ = {}, IVT = null;
+var IVQ = {}, IVT = null, IVP = null, IVE = '', IVSAVED = false, IVSUBMIT = false, IVRETRY_SUBMIT = false;
+function ivStateHtml(){
+  if(IVE) return (IVRETRY_SUBMIT ? 'Не удалось передать интервью: ' : 'Не сохранилось: ') + esc(IVE) + ' <button class="btn sm" type="button" ' + (IVRETRY_SUBMIT ? 'data-iv-submit>Повторить передачу' : 'data-iv-retry>Повторить сохранение') + '</button>';
+  if(IVSUBMIT) return 'Передаём интервью организатору...';
+  if(IVP || Object.keys(IVQ).length) return 'Сохраняем...';
+  return IVSAVED ? '✓ Сохранено · заполнено ' + ivPct() + '%' : 'Ответы сохраняются автоматически.';
+}
+function ivSubmittedText(){
+  var iv = D.interview || {};
+  return iv.is_submitted ? '✓ Готовое интервью передано организатору.' : iv.submitted_at ? 'Ответы изменены. Передайте обновлённое интервью, когда закончите.' : '';
+}
+function ivUpdateState(){
+  if(!D) return;
+  var st = $('#ivState'); if(st) st.innerHTML = ivStateHtml();
+  var ap = ivPct(), pr = $('#tabBody .prog i'); if(pr) pr.style.width = ap + '%';
+  var pt = $('#ivProgressText'); if(pt) pt.textContent = ap + '%';
+  var b = $('#ivSubmit'); if(b) b.disabled = ap < 100 || IVSUBMIT;
+  var done = $('#ivSubmitted'); if(done) done.textContent = ivSubmittedText();
+  K.$$('textarea[data-iv]').forEach(function(x){ x.disabled = IVSUBMIT; });
+}
 function ivSet(id, v){
+  if(IV_IDS.indexOf(id) < 0 || !D || (D.interview || {}).version !== IV_VERSION || IVSUBMIT) return;
   ((D.interview = D.interview || {}).answers = D.interview.answers || {})[id] = v;
-  IVQ[id] = v; clearTimeout(IVT); var st = $('#ivState'); if(st) st.textContent = 'Сохраняем...';
+  D.interview.is_submitted = false;
+  IVQ[id] = v; IVE = ''; IVRETRY_SUBMIT = false; clearTimeout(IVT); ivUpdateState();
   IVT = setTimeout(ivFlush, 1000);
 }
 function ivFlush(){
-  var body = IVQ; IVQ = {}; if(!Object.keys(body).length) return;
-  call('/interview', {method:'POST', body:{answers:body}}).then(function(r){
-    D.interview.percent = r.percent; var st = $('#ivState'); if(st) st.textContent = '✓ Сохранено · заполнено ' + r.percent + '%';
-    var pr = $('#tabBody .prog i'); if(pr) pr.style.width = r.percent + '%';
-  }, function(e){ Object.assign(IVQ, body); var st = $('#ivState'); if(st) st.textContent = 'Не сохранилось: ' + e.message; });
+  clearTimeout(IVT); IVT = null;
+  if(IVP) return IVP.then(function(ok){ return ok ? ivFlush() : false; });
+  if(!D || !Object.keys(IVQ).length) return Promise.resolve(!IVE);
+  var body = IVQ; IVQ = {};
+  IVP = call('/interview', {method:'POST', body:{version:IV_VERSION, answers:body}, keepalive:true}).then(function(r){
+    IVP = null; IVE = ''; IVSAVED = true;
+    if(D && D.interview){
+      D.interview.percent = r.percent;
+      if(!Object.keys(IVQ).length && typeof r.is_submitted === 'boolean') D.interview.is_submitted = r.is_submitted;
+    }
+    ivUpdateState();
+    if(Object.keys(IVQ).length) IVT = setTimeout(ivFlush, 0);
+    return true;
+  }, function(e){
+    IVP = null; IVQ = Object.assign({}, body, IVQ); IVE = e.message; ivUpdateState(); return false;
+  });
+  ivUpdateState(); return IVP;
+}
+function ivSubmit(){
+  if(IVSUBMIT || ivPct() < 100 || ivQuestions().length !== IV_IDS.length) return;
+  IVSUBMIT = true; IVE = ''; IVRETRY_SUBMIT = false; ivUpdateState();
+  return ivFlush().then(function(ok){
+    if(!ok || !D){ IVSUBMIT = false; ivUpdateState(); return false; }
+    var answers = {}, A = D.interview.answers || {};
+    IV_IDS.forEach(function(id){ answers[id] = A[id]; });
+    return call('/interview', {method:'POST', body:{version:IV_VERSION, answers:answers, submit:true}}).then(function(r){
+      IVSUBMIT = false; IVE = ''; IVSAVED = true;
+      if(D && D.interview){ D.interview.percent = r.percent; D.interview.submitted_at = r.submitted_at; D.interview.is_submitted = r.is_submitted; }
+      ivUpdateState(); return true;
+    }, function(e){ IVSUBMIT = false; IVE = e.message; IVRETRY_SUBMIT = true; ivUpdateState(); return false; });
+  });
 }
 window.addEventListener('pagehide', ivFlush);
 function main(){
@@ -381,7 +441,7 @@ function main(){
   if(nx) todo.push(['✅', nx.title, nx.left < 0 ? 'пора сделать - срок прошёл' : 'лучше успеть за ' + nx.due_days + ' ' + K.plural(nx.due_days, 'день', 'дня', 'дней') + ' до свадьбы', 'prep']);
   (D.offers || []).forEach(function(o){ if(!o.reply) todo.unshift(['👆', 'Подборка: ' + String(o.cat_name).toLowerCase(), (o.tier ? o.tier + ' · ' : '') + 'посмотрите варианты и напишите, кто понравился', 'team']); });
   var ap = ivPct();
-  if(ap < 100) todo.unshift(['📝', ap ? 'Дозаполните интервью' : 'Заполните интервью', 'заполнено ' + ap + '% - по нему готовятся ведущий, фотограф и вся команда', 'interview']);
+  if(ap < 100 || !(D.interview || {}).is_submitted) todo.unshift(['📝', ap === 100 ? 'Передайте готовое интервью' : ap ? 'Дозаполните интервью' : 'Начните с короткого интервью', 'заполнено ' + ap + '% — знакомство с организатором, концепция свадьбы и бриф ведущему', 'interview']);
   var u = unpaid()[0];
   if(u) todo.push(['💳', u.name || 'Платёж', [u.amount ? K.rub(u.amount) : '', u.due ? 'до ' + (K.parseDate(u.due) ? K.shortDate(u.due) : u.due) : ''].filter(Boolean).join(' · '), 'pay']);
   var bk = D.booked || [];
@@ -395,7 +455,7 @@ function main(){
     var pct = Math.min(100, Math.round((sm.paid || 0) / sm.total * 100));
     h += '<div class="card money"><h3>Деньги</h3><div class="row sb sm"><span>Смета сейчас</span><b>' + K.rub(sm.total) + '</b></div><div class="row sb sm"><span>Внесено</span><b>' + K.rub(sm.paid) + '</b></div><div class="row sb sm"><span>Осталось</span><b>' + K.rub(sm.left) + '</b></div><div class="prog" style="margin-top:8px"><i style="width:' + pct + '%"></i></div></div>';
   }
-  h += '</div></div><div class="card" style="margin-top:14px"><h3>Наши свадьбы 2026</h3><p class="sm mu" style="margin:0 0 10px">Живые кадры с проектов НАВСЕГДА - для вдохновения. Понравилось - напишите в «Анкете», учтём.</p><div class="gal">' +
+  h += '</div></div><div class="card" style="margin-top:14px"><h3>Наши свадьбы 2026</h3><p class="sm mu" style="margin:0 0 10px">Живые кадры с проектов НАВСЕГДА - для вдохновения. Понравилось - напишите в «Идеях», учтём.</p><div class="gal">' +
     GALLERY.map(function(g){ return '<figure><img src="' + g[0] + '" alt="' + esc(g[1]) + '" loading="lazy"><figcaption>' + esc(g[1]) + '</figcaption></figure>'; }).join('') + '</div></div>';
   return h + '<p class="sm mu" style="text-align:center;margin:18px 0 0"><button class="btn sm gh" type="button" data-logout>Выйти на этом устройстве</button></p>';
 }
@@ -476,12 +536,12 @@ function pay(){
 }
 function ideas(){
   var likes = D.likes || [], list = D.ideas || [];
-  if(!list.length) return '<div class="card mu">Идеи скоро появятся.</div>';
+  if(!list.length) return '<div class="card mu">Идеи скоро появятся.</div>' + wishesCard();
   return '<p class="mu">Отметьте, что нравится, - реализатор учтёт это в программе и смете.</p><div class="grid3">' + list.map(function(x, i){
     var on = likes.indexOf(x.id) >= 0, ph = [].concat(x.photos || [])[0];
     return '<div class="idea">' + K.imgBox(ph, x.cat) + '<div class="b"><b>' + esc(x.name) + '</b>' + (x.tag ? '<p>' + esc(x.tag) + '</p>' : '') + (x.price ? '<p>' + esc(x.price) + '</p>' : '') +
       '<button class="btn' + (on ? ' pr' : '') + '" type="button" data-like="' + esc(x.id) + '" aria-pressed="' + on + '">' + (on ? '♥ Хотим' : '♡ Хотим') + '</button></div></div>';
-  }).join('') + '</div>';
+  }).join('') + '</div>' + wishesCard();
 }
 function docs(){
   var d = D.docs || [];
@@ -523,6 +583,9 @@ document.addEventListener('input', function(e){ var t = e.target; if(D && t.data
 document.addEventListener('click', function(e){
   var t = e.target.closest('button'); if(!t || !D) return;
   if(t.dataset.tab){ TAB = t.dataset.tab; history.replaceState(null, '', '#' + TAB); render(); if(t.classList.contains('sm')) window.scrollTo({top: $('.tabs').offsetTop - 70}); return; }
+  if(t.hasAttribute('data-iv-reload')){ load(true); return; }
+  if(t.hasAttribute('data-iv-retry')){ ivFlush(); return; }
+  if(t.hasAttribute('data-iv-submit')){ ivSubmit(); return; }
   if(t.dataset.iv){
     var qid = t.dataset.iv, on = t.getAttribute('aria-pressed') !== 'true', A = (D.interview || {}).answers || {};
     if(t.dataset.ty === 'radio'){ K.$$('[data-iv="' + qid + '"]').forEach(function(x){ x.setAttribute('aria-pressed', 'false'); }); t.setAttribute('aria-pressed', String(on)); ivSet(qid, on ? t.dataset.v : ''); }
