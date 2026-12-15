@@ -2,49 +2,49 @@ window.DV_LOGIC=[
   {
     "id": 1,
     "answer": "Ключ",
-    "explanation": "Дверной ключ, скрипичный ключ и природный источник — ключ.",
-    "image": "logic/round-01.svg"
+    "explanation": "Дверной ключ, гаечный ключ и скрипичный ключ на нотном листе.",
+    "image": "logic/photo-round-01.jpg"
   },
   {
     "id": 2,
     "answer": "Волна",
-    "explanation": "Морская волна, радиоволна и волна на трибунах.",
-    "image": "logic/round-02.svg"
+    "explanation": "Морская волна, волосы волнами и радиоволна.",
+    "image": "logic/photo-round-02.jpg"
   },
   {
     "id": 3,
-    "answer": "Корень",
-    "explanation": "Корень растения, квадратный корень и корень слова.",
-    "image": "logic/round-03.svg"
+    "answer": "Кисть",
+    "explanation": "Кисть художника, кисть руки и кисть винограда.",
+    "image": "logic/photo-round-03.jpg"
   },
   {
     "id": 4,
     "answer": "Коса",
     "explanation": "Причёска, инструмент для травы и узкая полоска суши в воде.",
-    "image": "logic/round-04.svg"
+    "image": "logic/photo-round-04.jpg"
   },
   {
     "id": 5,
-    "answer": "Сеть",
-    "explanation": "Рыболовная сеть, компьютерная сеть и сеть магазинов.",
-    "image": "logic/round-05.svg"
+    "answer": "Крыло",
+    "explanation": "Крыло самолёта, крыло птицы и крыло автомобиля.",
+    "image": "logic/photo-round-05.jpg"
   },
   {
     "id": 6,
     "answer": "Пробка",
-    "explanation": "Дорожная пробка, пробка от бутылки и электрическая пробка.",
-    "image": "logic/round-06.svg"
+    "explanation": "Дорожная пробка, пробка от бутылки и пробка для ванны.",
+    "image": "logic/photo-round-06.jpg"
   },
   {
     "id": 7,
-    "answer": "Молния",
-    "explanation": "Молния в небе, застёжка-молния и срочное сообщение — молния.",
-    "image": "logic/round-07.svg"
+    "answer": "Замок",
+    "explanation": "Замок на горе, навесной замок и замок застёжки-молнии.",
+    "image": "logic/photo-round-07.jpg"
   },
   {
     "id": 8,
     "answer": "Лук",
     "explanation": "Овощ, оружие для стрельбы и модный образ — лук.",
-    "image": "logic/round-08.svg"
+    "image": "logic/photo-round-08.jpg"
   }
 ];
