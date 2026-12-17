@@ -33,7 +33,12 @@ window.DV_PRESENTER={activeAnswer,cueFor,create(api){
  async function move(direction){
   const b=api.board();if(!b||api.blocked()||navigation)return;navigation=true;
   try{const v=b.view;
-   if(['logic','facts','portraits'].includes(v.section)){
+   if(['facts','portraits'].includes(v.section)){
+    const cards=api.cardProfiles(v.section),position=cards.findIndex(p=>p.id===v.index+1);
+    if(direction>0){if(!v.step)return await api.view({step:1});const next=cards[position+1];if(next)return await api.view({index:next.id-1,step:0});return await pause();}
+    if(v.step)return await api.view({step:0});const previous=cards[position-1];if(previous)return await api.view({index:previous.id-1,step:1});return;
+   }
+   if(v.section==='logic'){
     if(direction>0){if(!v.step)return await api.view({step:1});if(v.index<count(v.section)-1)return await api.view({index:v.index+1,step:0});return await pause();}
     if(v.step)return await api.view({step:0});if(v.index>0)return await api.view({index:v.index-1,step:1});return;
    }
