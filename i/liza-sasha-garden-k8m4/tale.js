@@ -86,17 +86,12 @@
      put(msg,{'msg-y':px(21*(1-a)),'msg-a':a});
    }
  };
- const season=(n)=>{
-   const c=[[233,227,209],[223,233,214],[241,223,210],[216,227,232]];
-   const u=clamp(n)*3,j=Math.min(2,Math.floor(u)),r=u-j;
-   return 'rgb('+c[j].map((v,k)=>Math.round(v+(c[j+1][k]-v)*r)).join(',')+')';
- };
  const together=(el,p,b)=>{
    const n=scribes.get(b).glyphs.length;
    setInk(b,n*(.22+.78*range(p,.02,.69)));
    const walk=step(p,.11,.86);
    const bstep=Math.sin(walk*8*Math.PI)*1.75*Math.sin(Math.PI*walk);
-   put(el,{'walk-l':percent(-48+54.1*walk),'walk-r':percent(48-54.8*walk),'bob-l':percent(-Math.abs(bstep)),'bob-r':percent(-Math.abs(bstep*.82)),'lean-l':bstep.toFixed(2)+'deg','lean-r':(-bstep).toFixed(2)+'deg','join':step(p,.83,.91),'season':season(p),'season-turn':(-35+walk*75).toFixed(2)+'deg'});
+   put(el,{'walk-l':percent(-48+54.1*walk),'walk-r':percent(48-54.8*walk),'bob-l':percent(-Math.abs(bstep)),'bob-r':percent(-Math.abs(bstep*.82)),'lean-l':bstep.toFixed(2)+'deg','lean-r':(-bstep).toFixed(2)+'deg','join':step(p,.83,.91)});
  };
  const views={opening,meeting,letters,together};
  let queued=false;
