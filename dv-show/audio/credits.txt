@@ -1,3 +1,9 @@
 logic: MintoDog — https://opengameart.org/content/magic-puzzle-in-game-1 — CC0; normalized and encoded for website playback.
 playful: MintoDog — https://opengameart.org/content/cozy-puzzle-title — CC0; normalized and encoded for website playback.
 pause: Chris Murphy / zesona — https://opengameart.org/content/quantum-stone — CC0; normalized and encoded for website playback.
+
+portraits: MintoDog — https://opengameart.org/sites/default/files/cozy_puzzle_in-game_1_bpm118.mp3 — CC0; normalized for website playback.
+
+logic-cinema: MintoDog — https://opengameart.org/sites/default/files/joyfully_loop_bpm170.mp3 — CC0; normalized for website playback.
+
+logic-odd: MintoDog — https://opengameart.org/sites/default/files/sci-fi_puzzle_stage_select_bpm105.mp3 — CC0; normalized for website playback.
