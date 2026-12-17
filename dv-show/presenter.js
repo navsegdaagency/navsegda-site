@@ -1,8 +1,8 @@
 (()=>{'use strict';
 const games=['facts','portraits','logic','music','karaoke'];
-const sections=[['teams','Перерыв · счёт'],['welcome','Welcome'],['facts','Факты о коллегах'],['official','Слова руководителей'],['hunt','Фотоохота'],['portraits','Портреты Артёма'],['logic','Где логика?'],['music','Перевёртыши'],['karaoke','Караоке-батл'],['final','Финал']];
+const sections=[['teams','Перерыв · счёт'],['welcome','Welcome'],['facts','Факты о коллегах'],['official','Слова руководителей'],['hunt','Фотоохота'],['portraits','Портреты Артёма'],['logic','Где логика?'],['music','Перевёртыши'],['awards','Тайный Санта'],['karaoke','Караоке-батл'],['final','Финал']];
 function activeAnswer(board,team){const undone=new Set(board.ledger.filter(e=>e.kind==='undo').map(e=>e.reference));return board.ledger.find(e=>e.kind==='answer'&&e.team===team&&e.reference===board.view.section+'-'+(board.view.index+1)&&!undone.has(e.id));}
-function cueFor(section){if(section==='logic')return 'logic';if(['facts','portraits','hunt'].includes(section))return 'playful';if(['teams','welcome','final'].includes(section))return 'pause';return null;}
+function cueFor(section){if(section==='logic')return 'logic';if(['facts','portraits','hunt'].includes(section))return 'playful';if(['teams','welcome','awards','final'].includes(section))return 'pause';return null;}
 window.DV_PRESENTER={activeAnswer,cueFor,create(api){
  let launched=false,enabled=false,volume=.22,currentCue=null,returnView=null,signature='',signalTimer,fadeToken=0,navigation=false,localScoring=false,processing=false;
  const actions=[];
@@ -39,6 +39,7 @@ window.DV_PRESENTER={activeAnswer,cueFor,create(api){
    }
    if(v.section==='teams')return await pause(true);
    if(v.section==='official')return await api.view({index:Math.max(0,Math.min(2,v.index+direction)),step:0});
+   if(v.section==='awards')return await jump(direction);
    if(v.section==='final'){const next=Math.max(0,Math.min(5,v.finalCount+direction));return await api.view({finalCount:next});}
    if(['music','karaoke'].includes(v.section))return await api.view({index:Math.max(0,Math.min(99,v.index+direction)),step:0});
   }finally{navigation=false;}
