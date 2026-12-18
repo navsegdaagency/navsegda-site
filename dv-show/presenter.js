@@ -13,15 +13,31 @@ window.DV_PRESENTER={activeAnswer,cueFor,create(api){
  function enqueue(action){if(actions.length>=20)return;actions.push(action);drain();}
  try{soundPreference=sessionStorage.getItem('dv-show-sound')!=='false';returnView=JSON.parse(sessionStorage.getItem('dv-show-return-view')||'null');const v=Number(localStorage.getItem('dv-show-volume'));if(v>0&&v<=1)volume=v;}catch(e){}
  const gate=document.createElement('section');gate.id='show-launch';gate.hidden=true;
- gate.innerHTML='<div class="show-start-card"><p class="eyebrow">DV CONSULTING · 18 ДЕКАБРЯ</p><h1>Пора <em>играть.</em></h1><p class="show-intro">Полный экран для гостей. Управление — с клавиатуры и нажатием на команды.</p><label>Начать с блока<select id="show-start-section"></select></label><label class="show-music-choice"><input id="show-start-music" type="checkbox" checked> Музыкальные подложки</label><button id="show-start" class="primary">Начать показ</button><div class="show-key-guide"><span><b>→ / пробел</b> вариант / ответ / дальше</span><span><b>←</b> назад</span><span><b>↑ ↓</b> счёт / игра</span><span><b>1–5</b> верный стол</span><span><b>M</b> музыка</span><span><b>F</b> полный экран</span></div><p class="show-start-note">Клик по команде внизу — верный ответ. Повторный клик снимает отметку только этого стола. Ctrl/⌘ + Z — отменить последнее начисление за этот вопрос. [ и ] — сменить блок.</p><p id="show-start-error" role="status"></p><a id="show-control-link" target="_blank" rel="noopener">Отдельный пульт DJ</a></div>';
+ gate.innerHTML='<div class="show-start-card"><p class="eyebrow">DV CONSULTING · 18 ДЕКАБРЯ</p><h1>Пора <em>играть.</em></h1><p class="show-intro">Полный экран для гостей. Управление — с клавиатуры и нажатием на команды.</p><label>Начать с блока<select id="show-start-section"></select></label><label class="show-music-choice"><input id="show-start-music" type="checkbox" checked> Музыкальные подложки</label><button id="show-start" class="primary">Начать показ</button> <button data-cover>Заставка DV · B</button><div class="show-key-guide"><span><b>→ / пробел</b> вариант / ответ / дальше</span><span><b>←</b> назад</span><span><b>↑ ↓</b> счёт / игра</span><span><b>1–5</b> верный стол</span><span><b>M</b> музыка</span><span><b>F</b> полный экран</span></div><p class="show-start-note">Клик по команде внизу — верный ответ. Повторный клик снимает отметку только этого стола. Ctrl/⌘ + Z — отменить последнее начисление за этот вопрос. [ и ] — сменить блок.</p><p id="show-start-error" role="status"></p><a id="show-control-link" target="_blank" rel="noopener">Отдельный пульт DJ</a></div>';
  document.body.append(gate);gate.querySelector('#show-start-music').checked=soundPreference;
- const tools=document.createElement('nav');tools.id='show-navigation';tools.setAttribute('aria-label','Управление вечером');tools.innerHTML='<button data-show-menu>Меню</button><button data-show-balances>Общий счёт</button><button data-show-names>Названия команд</button><button data-open-money>Добавить деньги</button><button data-open-awards="photo">За задания</button><button id="show-sound" data-show-sound aria-pressed="false">Звук: выкл.</button>';document.querySelector('#projection').prepend(tools);
+ const tools=document.createElement('nav');tools.id='show-navigation';tools.setAttribute('aria-label','Управление вечером');tools.innerHTML='<button data-cover>Заставка DV · B</button><button data-show-menu>Меню</button><button data-show-balances>Общий счёт</button><button data-show-names>Названия команд</button><button data-open-money>Добавить деньги</button><button data-open-awards="photo">За задания</button><button id="show-sound" data-show-sound aria-pressed="false">Звук: выкл.</button>';document.querySelector('#projection').prepend(tools);
+ const cover=document.querySelector('#dv-cover');
+ function toggleCover(){
+   cover.hidden=!cover.hidden;
+   if(!cover.hidden){cover.focus({preventScroll:true});if(!document.fullscreenElement)fullscreen()}
+   else cover.blur();
+   music();
+ }
+ cover.onclick=toggleCover;
+ document.addEventListener('click',e=>{if(e.target.closest('[data-cover]'))toggleCover()});
+ document.addEventListener('keydown',e=>{
+   if(e.target.closest('input,textarea,select,[contenteditable="true"]')||document.querySelector('dialog[open]')||document.body.classList.contains('in-game')||e.ctrlKey||e.metaKey||e.altKey)return;
+   if(cover.hidden&&e.code!=='KeyB')return;
+   e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;
+   if(e.code==='KeyF')fullscreen();
+   else if(['KeyB','Escape','Space','Enter','Home'].includes(e.code))toggleCover();
+ },true);
  const signal=document.createElement('div');signal.id='show-signal';signal.hidden=true;signal.setAttribute('role','status');document.body.append(signal);
  const players={};for(const cue of ['logic','playful','pause','portraits','logic-odd','logic-cinema']){const a=document.createElement('audio');a.src='audio/'+cue+'.mp3';a.loop=true;a.preload='none';a.dataset.cue=cue;a.dataset.playing='false';document.body.append(a);players[cue]=a;}
  function ping(message){signal.textContent=message;signal.hidden=false;clearTimeout(signalTimer);signalTimer=setTimeout(()=>signal.hidden=true,2200);}
  function fade(a,to,duration,token){const start=a.volume,t0=performance.now();return new Promise(resolve=>{function tick(now){if(token!==fadeToken)return resolve();const p=Math.min(1,(now-t0)/duration);a.volume=Math.max(0,Math.min(1,start+(to-start)*p));if(p<1)requestAnimationFrame(tick);else resolve();}requestAnimationFrame(tick);});}
  async function music(){
-  if(document.body.classList.contains('in-game')){if(currentCue)++fadeToken;currentCue=null;for(const a of Object.values(players)){a.pause();a.dataset.playing='false'}return;}
+  if(!cover.hidden||document.body.classList.contains('in-game')){if(currentCue)++fadeToken;currentCue=null;for(const a of Object.values(players)){a.pause();a.dataset.playing='false'}return;}
   const wanted=enabled&&launched&&api.mode()==='screen'?cueFor(api.board()?.view.section,api.board()?.view.index,api.board()?.view.step):null;
   if(currentCue===wanted)return;
   const token=++fadeToken;currentCue=wanted;
