@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#07101f"><title>DV Consulting — пульт вечера и команды</title><link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="style.css?v=20261215-show"><link rel="stylesheet" href="presenter.css?v=20261217-avito-v4"><script src="presenter.js?v=18dv2" defer></script><script src="logic.js?v=20261217-avito-v4" defer></script><script src="quick-awards.js?v=20261217-avito-v4" defer></script><script src="screen-money.js?v=20261217-avito-v4" defer></script><script src="event-games.js?v=18live1" defer></script><link rel="stylesheet" href="event-games.css?v=18live1"><script src="app.js?v=18portraits2" defer></script></head><body>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#07101f"><title>DV Consulting — пульт вечера и команды</title><link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="style.css?v=20261215-show"><link rel="stylesheet" href="presenter.css?v=20261217-avito-v4"><script src="presenter.js?v=18dv2" defer></script><script src="logic.js?v=20261217-avito-v4" defer></script><script src="quick-awards.js?v=20261217-avito-v4" defer></script><script src="screen-money.js?v=20261217-avito-v4" defer></script><script src="event-games.js?v=18live1" defer></script><link rel="stylesheet" href="event-games.css?v=18live1"><script src="app.js?v=18names1" defer></script></head><body>
 <style>
 #dv-cover{position:fixed;inset:0;z-index:5000;background:#01040e url(assets/dv-cover.svg) center/cover no-repeat;border:0;border-radius:0;width:100%;height:100%;padding:0;cursor:none;outline:none}
 #dv-cover:focus,#dv-cover:hover{transform:none;filter:none}
@@ -6,6 +6,15 @@
 @media(min-width:1050px){#show-launch{place-items:center end;background-size:75% auto;background-position:left -12vw center}#show-launch .show-start-card{width:46vw}}
 @media(max-aspect-ratio:3/4){#dv-cover{background-size:230% auto}}
 #stage.section-menu{background-image:linear-gradient(#041028d9,#06152be8),url(assets/dv-cover.svg)!important;background-size:cover!important;background-position:center!important}
+.team-tile .rename-team{font:inherit;color:inherit;background:transparent;border:0;padding:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;text-align:inherit}
+.rename-team span{font-size:.7em;color:#9acbff}
+.team-tile .rename-team:hover{color:#96ceff}
+#settings:has(#save-names){max-height:92dvh;overflow:auto}
+#settings:has(#save-names) label{margin:8px 0}
+#settings:has(#save-names) input{padding:9px;font-size:16px}
+#names-message{color:#ffcd91}
+#names-message:empty{display:none}
+.menu-awards [data-show-names]{border:1px solid #89c4ff}
 </style>
 <button id="dv-cover" aria-label="DV Consulting · нажмите для возврата" hidden></button>
 <script>if(new URLSearchParams(location.search).get('dv')==='1')document.querySelector('#dv-cover').hidden=false;</script>
