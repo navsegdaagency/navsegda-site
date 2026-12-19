@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+<defs>
+ <path id="paper" d="M72 12C96 12 107 23 128 23C140 23 140 10 150 10C160 10 160 23 172 23C193 23 204 12 228 12C244 12 249 26 249 42C249 54 263 58 276 58C288 58 290 71 280 84C270 100 270 115 280 130C290 145 290 155 280 170C270 185 270 200 280 216C290 229 288 242 276 242C263 242 249 246 249 258C249 274 244 288 228 288C204 288 193 277 172 277C160 277 160 290 150 290C140 290 140 277 128 277C107 277 96 288 72 288C56 288 51 274 51 258C51 246 37 242 24 242C12 242 10 229 20 216C30 200 30 185 20 170C10 155 10 145 20 130C30 115 30 100 20 84C10 71 12 58 24 58C37 58 51 54 51 42C51 26 56 12 72 12Z"/>
+ <clipPath id="paper-clip"><use href="#paper"/></clipPath>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" seed="14" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".055"/></feComponentTransfer></filter>
+</defs>
+<use href="#paper" fill="#faf3e6"/>
+<rect width="300" height="300" filter="url(#grain)" clip-path="url(#paper-clip)"/>
+<use href="#paper" fill="none" stroke="#7b3448" stroke-width="1.25"/>
+<use href="#paper" transform="translate(7.5 7.5) scale(.95)" fill="none" stroke="#b49a67" stroke-width=".75"/>
+<g fill="none" stroke="#87566a" stroke-width=".65" stroke-linecap="round">
+ <path d="M57 56c15 2 22-12 17-17-7-8-16 5-10 9 6 4 11-2 12-10M62 59c3 7 11 10 15 5-3-7-10-9-15-5zm-4-10c-7-3-10-11-5-15 7 3 9 10 5 15z"/>
+ <path d="M243 56c-15 2-22-12-17-17 7-8 16 5 10 9-6 4-11-2-12-10m14 21c-3 7-11 10-15 5 3-7 10-9 15-5zm4-10c7-3 10-11 5-15-7 3-9 10-5 15z"/>
+ <path d="M57 244c15-2 22 12 17 17-7 8-16-5-10-9 6-4 11 2 12 10m-14-21c3-7 11-10 15-5-3 7-10 9-15 5zm-4 10c-7 3-10 11-5 15 7-3 9-10 5-15z"/>
+ <path d="M243 244c-15-2-22 12-17 17 7 8 16-5 10-9-6-4-11 2-12 10m14-21c-3-7-11-10-15-5 3 7 10 9 15 5zm4 10c7 3 10 11 5 15-7-3-9-10-5-15z"/>
+</g>
+</svg>
