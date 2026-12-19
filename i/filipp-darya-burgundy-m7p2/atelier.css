@@ -139,3 +139,10 @@ p{letter-spacing:-.012em}.eyebrow{letter-spacing:.085em;font-size:13px}
 @media(max-width:370px){.hero h1{width:76vw}.hero-copy{padding-top:calc(var(--head) + 23px)}.hero-date{font-size:21px}.hero-copy .eyebrow{font-size:10px}.program .timeline article{padding-left:73px}.program .timeline article h3{font-size:27px}.form-sheet{padding-inline:22px}}
 @media(max-height:700px) and (max-width:850px){.hero-copy{padding-top:calc(var(--head) + 18px)}.hero h1{width:67vw;max-width:280px}.hero-copy .eyebrow{margin-bottom:10px}.hero-date{font-size:21px;margin-top:5px}.cover-caption{font-size:17px}.cover-caption span{font-size:10px}.hero-link{top:calc(100svh - 122px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .cover img{will-change:auto;transform:none}.site-header,.program-moment,.grand-envelope *{transition:none!important}.writing-pen,.heart-pen{display:none!important}.program-moment{opacity:1!important}}
+
+/* A responsive stationery cartouche follows the form's changing height. */
+.form-sheet{background:none;border:0;box-shadow:none;isolation:isolate}
+.form-sheet:before{inset:-12px;z-index:-1;border:48px solid transparent;border-image:url('form-cartouche.svg') 72 fill / 48px / 0 stretch;background:none;pointer-events:none;filter:drop-shadow(0 12px 16px #542a2517)}
+.form-sheet .sheet-monogram{color:var(--wine)}
+@media(max-width:850px){.form-sheet:before{inset:-8px;border-width:36px;border-image-width:36px;filter:drop-shadow(0 8px 11px #542a2515)}}
+@media(forced-colors:active){.form-sheet:before{border-image:none;border:1px solid CanvasText;filter:none;background:Canvas}}
