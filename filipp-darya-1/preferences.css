@@ -1,0 +1,3 @@
+.rsvp .narrow>.guest-per-person{max-width:29em;margin:20px auto 0;font:400 16px/1.55 var(--sans);letter-spacing:-.01em;color:var(--wine)}
+#next-guest{display:flex;width:100%;margin:26px auto 0;letter-spacing:0;font:400 16px/1.4 var(--sans);min-height:50px}
+@media(max-width:850px){.rsvp .narrow>.guest-per-person{font-size:15px;line-height:1.55;margin-top:18px}#next-guest{font-size:15px}}
