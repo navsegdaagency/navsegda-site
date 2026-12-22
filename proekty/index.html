@@ -1,16 +1,15 @@
 <!DOCTYPE html>
-
 <html lang="ru">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
-<meta content="noindex,nofollow" name="robots"/>
-<meta content="no-referrer" name="referrer"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
 <title>Проекты · НАВСЕГДА</title>
-<meta content="#4E0002" name="theme-color"/>
-<link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&amp;family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet"/>
+<meta name="theme-color" content="#4E0002">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
 <style>
 :root{
   --bg:#FBF6EE; --surface:#FFFFFF; --surface2:#F4EADB; --ink:#2A1416; --muted:#7B6560; --line:#E6D8C4;
@@ -168,8 +167,8 @@ details summary{cursor:pointer;font-weight:600;font-size:13.5px;margin:6px 0}
 </style>
 </head>
 <body>
-<div class="top"><div class="top-in"><a class="logo" href="/proekty/"><img alt="" src="/assets/brand/mark-gold.svg"/>НАВСЕГДА <small>рабочий стол</small></a>
-<nav class="nav" hidden="" id="nav"><a class="btn sm" href="#" id="navP">Проекты</a><a class="btn sm" href="#offers" id="navO">Подборки</a><a class="btn sm" href="#catalog" id="navC">Каталог</a><a class="btn sm gh" href="/proekty/api/">API</a><button class="btn sm gh" id="logout" type="button">Выйти</button></nav></div></div>
+<div class="top"><div class="top-in"><a class="logo" href="/proekty/"><img src="/assets/brand/mark-gold.svg" alt="">НАВСЕГДА <small>рабочий стол</small></a>
+<nav class="nav" id="nav" hidden><a class="btn sm" href="#" id="navP">Проекты</a><a class="btn sm" href="#offers" id="navO">Подборки</a><a class="btn sm" href="#catalog" id="navC">Каталог</a><a class="btn sm gh" href="/proekty/api/">API</a><button class="btn sm gh" type="button" id="logout">Выйти</button></nav></div></div>
 <main id="app"></main>
 <div class="toast" id="toast" role="status"></div>
 <script>
@@ -263,7 +262,7 @@ var LIST = [], FEED = [], CAT = [], CUR = null, ED = {}, DIRTY = {}, FILTER = ''
 function api(path, opt){
   opt = opt || {}; opt.key = KEY; opt.who = WHO;
   return K.api(path, opt).catch(function(e){
-    if(e.status === 403){ logout('Ключ не подошёл или устарел - введите заново'); }
+    if(e.status === 403 && /Нужен ключ|Доступ реализатора отключён|Пароль изменён/.test(e.message)){ logout('Войдите заново паролем CRM'); }
     if(e.net && /PATCH|DELETE/.test(opt.method || '')) e.message = K.NET + '. Если VPN выключен, а ошибка повторяется - сервер пока не принимает изменения с сайта (PATCH/DELETE), сообщите Денису.';
     throw e;
   });
@@ -274,15 +273,18 @@ $('#logout').onclick = function(){ logout(); };
 // ───── вход ─────
 function gate(msg){
   $('#nav').hidden = true; document.body.classList.remove('has-cur');
-  app.innerHTML = '<div class="center"><form class="card stack" id="gate" style="width:100%;max-width:420px;text-align:left"><h2 style="margin:0">Рабочий стол НАВСЕГДА</h2><p class="sm mu" style="margin:0">Для реализаторов и Дениса. Ключ команды выдаёт Денис, он сохранится в этом браузере.</p>' +
+  app.innerHTML = '<div class="center"><form class="card stack" id="gate" style="width:100%;max-width:420px;text-align:left"><h2 style="margin:0">Рабочий стол НАВСЕГДА</h2><p class="sm mu" style="margin:0">Для реализаторов и Дениса. Войдите паролем CRM. Вам доступны только назначенные проекты. Вход сохранится в этом браузере.</p>' +
     (msg ? '<div class="note" style="color:var(--bad)">' + esc(msg) + '</div>' : '') +
     '<div class="field"><label for="who">Кто вы</label><input id="who" list="whoList" value="' + esc(WHO) + '" placeholder="Имя - им подписываются правки и оплаты" required><datalist id="whoList"><option>Денис</option><option>Настя</option><option>Марк</option><option>Ольга</option><option>Даша</option></datalist></div>' +
-    '<div class="field"><label for="key">Ключ команды</label><input id="key" type="password" autocomplete="current-password" value="' + esc(KEY) + '" required></div><button class="btn pr" type="submit">Войти</button></form></div>';
+    '<div class="field"><label for="key">Пароль CRM или личный ключ</label><input id="key" type="password" autocomplete="current-password" value="' + esc(KEY) + '" required></div><button class="btn pr" type="submit">Войти</button></form></div>';
   $('#gate').onsubmit = function(e){
     e.preventDefault(); var v = $('#key').value.trim(), w = $('#who').value.trim(); if(!v || !w) return; WHO = w; K.ls('nsg-kab-who', w);
     var b = e.target.querySelector('button'); b.disabled = true; b.textContent = 'Проверяем...';
-    K.api('/api/kab/projects', {key:v}).then(function(d){ KEY = v; try{ localStorage.setItem(LS, v); }catch(_){} LIST = d.projects || []; start(); },
-      function(err){ gate(err.status === 403 ? 'Ключ не подошёл' : err.message); });
+    K.api('/api/kab/login', {method:'POST', body:{password:v}}).then(function(d){
+      KEY=d.key; WHO=d.name; K.ls(LS,KEY); K.ls('nsg-kab-who',WHO); start();
+    }, function(loginError){
+      K.api('/api/kab/projects', {key:v}).then(function(d){ KEY=v; K.ls(LS,v); LIST=d.projects || []; start(); }, function(err){ gate(err.status === 403 ? 'Пароль или личный ключ не подошёл' : err.message); });
+    });
   };
   setTimeout(function(){ var k = $('#key'); if(k) k.focus(); }, 50);
 }
@@ -298,7 +300,7 @@ function start(){
   refreshSide();
 }
 function refreshSide(){
-  return Promise.all([api('/api/kab/projects').then(function(d){ LIST = d.projects || []; paintList(); }),
+  return Promise.all([api('/api/kab/projects').then(function(d){ LIST = d.projects || []; var nb=$('#newBtn'); if(nb) nb.hidden=!!d.restricted; paintList(); }),
     api('/api/kab/feed').then(function(d){ FEED = d.events || []; paintFeed(); })]).catch(function(e){ var el = $('#plist'); if(el && !LIST.length) el.innerHTML = '<div class="note">' + esc(e.message) + '</div>'; });
 }
 function flagPill(f){ var c = /горит/.test(f) ? 'p-bad' : /выбор/.test(f) ? 'p-warn' : /от пары/.test(f) ? 'p-gold' : 'p-mu'; return '<span class="pill ' + c + '">' + esc(f) + '</span>'; }
@@ -507,7 +509,7 @@ function secMoney(){
 function secInfo(){
   var p = CUR, a = p.anketa || {};
   function inp(id, label, v, type, ph){ return '<div class="field"><label for="' + id + '">' + esc(label) + '</label><input id="' + id + '" ' + (type ? 'type="' + type + '" ' : '') + 'value="' + esc(v == null ? '' : v) + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : '') + '></div>'; }
-  return '<h3>Основное</h3><div class="ed">' + inp('iNames', 'Имена (видит пара)', p.names) + inp('iDate', 'Дата', /^\d{4}-\d{2}-\d{2}$/.test(p.date || '') ? p.date : '', 'date') + inp('iGuests', 'Гостей', p.guests, 'number') + inp('iVenue', 'Площадка', p.venue) +
+  return '<h3>Основное</h3><div class="ed">' + inp('iNames', 'Имена (видит пара)', p.names) + inp('iDate', 'Дата', /^\d{4}-\d{2}-\d{2}$/.test(p.date || '') ? p.date : '', 'date') + inp('iGuests', 'Гостей', p.guests, 'text') + inp('iVenue', 'Площадка', p.venue) +
     inp('iReal', 'Реализатор', p.realizer) + inp('iRealTg', 'Telegram реализатора', p.realizer_tg, '', '@ник или ID - для уведомлений') + inp('iMgr', 'Менеджер', p.manager) + inp('iAmo', 'Сделка amoCRM (номер)', p.amo_lead, '', 'например 12345678') +
     inp('iBudget', 'Бюджет свадьбы, ₽ (видит пара)', p.budget || '', 'number') + inp('iAddr', 'Адрес площадки (ссылка на карту у пары)', p.venue_address) +
     inp('iInv', 'Сайт-приглашение', p.invite_url, 'url', 'https://...') + inp('iRsvp', 'Таблица с ответами гостей', p.rsvp_url, 'url', 'https://docs.google.com/...') +
@@ -555,11 +557,11 @@ function save(what, btn){
     if(!val('iNames').trim()){ K.toast('Имена не могут быть пустыми'); return; }
     var bad = ['iInv','iRsvp','iDecV','iDecS'].filter(function(i){ var v = val(i).trim(); return v && !/^https?:\/\//.test(v); });
     if(bad.length){ K.toast('Ссылки должны начинаться с https://'); $('#' + bad[0]).focus(); return; }
-    body = {names:val('iNames').trim(), date:val('iDate'), guests: g === '' ? '' : Number(g), venue:val('iVenue'), realizer:val('iReal'), realizer_tg:val('iRealTg').trim(), manager:val('iMgr'), amo_lead:val('iAmo').trim(),
+    body = {names:val('iNames').trim(), date:val('iDate'), guests: /^\d+$/.test(g) ? Number(g) : g, venue:val('iVenue'), realizer:val('iReal'), realizer_tg:val('iRealTg').trim(), manager:val('iMgr'), amo_lead:val('iAmo').trim(),
       budget: Number(val('iBudget')) || 0, venue_address: val('iAddr').trim(), invite_url: val('iInv').trim(), rsvp_url: val('iRsvp').trim(), decor_visual: val('iDecV').trim(), decor_smeta: val('iDecS').trim(), archived: $('#iArch').checked};
   }
   btn.disabled = true;
-  patch(body, 'Сохранено', secOf(what)).catch(function(){}).then(function(){ btn.disabled = false; if(what === 'info' && body.archived){ location.hash = ''; } });
+  patch(body, 'Сохранено. CRM обновится в течение минуты', secOf(what)).catch(function(){}).then(function(){ btn.disabled = false; if(what === 'info' && body.archived){ location.hash = ''; } });
 }
 
 function mkBrief(role, btn){
