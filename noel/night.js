@@ -14,6 +14,13 @@ async function call(path,body){
  if(!res.ok)throw Error((await res.json().catch(()=>({}))).error||'Проверьте ссылку и подключение.');
  return path==='image'?URL.createObjectURL(await res.blob()):res.json()
 }
+let captions=[];
+async function titles(){
+ if(captions.length||!host)return;
+ try{captions=(await call('game',{host,action:'status'})).captions||[];
+ if($('#who'))$('#who').textContent=captions[portraits[idx]-1]||'Вот кто позировал!';
+ }catch{note('Не загрузились имена. Нажмите «Повторить».')}
+}
 const imgs={},loading={},bad=new Set();
 function picture(file){
  if(imgs[file]||loading[file]||!host)return;
@@ -24,7 +31,7 @@ function picture(file){
 }
 function progress(){let p=$('#pre');if(p)p.textContent=bad.size?'Повторить загрузку':Object.keys(imgs).length+' / 27 готово';let r=$('#retry');if(r)r.hidden=!bad.size}
 const files=['qr',...portraits.flatMap(i=>['d'+i,'p'+i])];
-async function warm(){let queue=files.filter(f=>!imgs[f]);async function run(){while(queue.length){let f=queue.shift();picture(f);while(loading[f])await new Promise(r=>setTimeout(r,150))}}await Promise.all([run(),run(),run()])}
+async function warm(){titles();let queue=files.filter(f=>!imgs[f]);async function run(){while(queue.length){let f=queue.shift();picture(f);while(loading[f])await new Promise(r=>setTimeout(r,150))}}await Promise.all([run(),run(),run()])}
 function image(file,alt){picture(file);return '<img data-img="'+file+'" alt="'+alt+'" '+(imgs[file]?'src="'+imgs[file]+'"':'hidden')+'>'}
 function bar(){return '<header>'+b('home','‹ Меню')+'<strong>'+pages[page]+(page?'　 '+(idx+1)+' / '+decks[page].length:'')+'</strong><div class="row"><button id="retry" data-do="retry" hidden>Повторить</button>'+b('full','⛶')+'</div></header>'}
 const positions={};function home(){
@@ -43,7 +50,8 @@ function show(){
  if(!page){angel();return}
  let title='',content='',next='Дальше →',v=decks[page][idx];
  if(page===1){
- title=step?'Вот кто позировал!':'Кого нарисовал Артём?';content='<div class="pictures">'+image('d'+v,'Рисунок')+(step?image('p'+v,'Фотография'):'')+'</div>';if(!step)next='Открыть фото →'
+ if(!captions.length)titles();
+ title=step?'<span class="accent" id="who">'+html(captions[v-1]||'Вот кто позировал!')+'</span>':'Кого нарисовал Артём?';content='<div class="pictures">'+image('d'+v,'Рисунок')+(step?image('p'+v,'Фотография'):'')+'</div>';if(!step)next='Открыть фото →'
  }else if(page===2){
  title=idx<6?'Что объединяет картинки?':idx<10?'Что здесь лишнее?':'Что зашифровано?';
  content='<div class="clues">'+v[0].split(' ').map((x,i)=>'<div style="animation-delay:'+i*.07+'s">'+x+'</div>').join('')+'</div>';
