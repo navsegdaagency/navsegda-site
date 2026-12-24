@@ -396,7 +396,7 @@ function secHead(){
   var p = CUR, sub = [p.date ? K.fmtDate(p.date) : 'дата не указана', p.days_left != null ? (p.days_left >= 0 ? p.days_left + ' ' + K.plural(p.days_left, 'день', 'дня', 'дней') : 'прошла') : '', p.guests ? p.guests + ' гостей' : '', p.venue].filter(Boolean);
   var cur = p.stage || 0;
   return '<div class="row sb wrapf" style="align-items:flex-start"><div style="min-width:0"><h2 style="margin:0">' + esc(p.names || p.pair) + '</h2><div class="mu sm">' + sub.map(esc).join(' · ') + '</div>' +
-    '<div class="sm mu">в таблице: «' + esc(p.pair) + '» · id ' + esc(p.id) + (p.amo_lead ? ' · сделка amoCRM ' + esc(p.amo_lead) : '') + '</div>' +
+    '<div class="sm mu">проект «' + esc(p.names || p.pair) + '» · id ' + esc(p.id) + (p.amo_lead ? ' · сделка amoCRM ' + esc(p.amo_lead) : '') + '</div>' +
     ((p.flags || []).length ? '<div class="chips" style="margin-top:6px">' + p.flags.map(flagPill).join('') + '</div>' : '') + '</div>' +
     '<div class="row wrapf"><button class="btn sm" type="button" data-act="copyLink">🔗 Ссылка кабинета пары</button><button class="btn sm" type="button" data-act="copyMsg">Сообщение паре (ссылка + код)</button><a class="btn sm gh" href="' + esc(pairLink()) + '" target="_blank" rel="noopener">Открыть как пара</a></div></div>' + secLine() +
     '<div class="lbl" style="margin:12px 0 6px">Этап <span class="mu sm" style="font-weight:400">- нажмите, чтобы переключить (пара видит этап у себя)</span></div><div class="stages">' + stages().map(function(s, i){
