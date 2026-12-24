@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s), root=$('#stage'),params=new URLSearchParam
 const html=v=>String(v).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 let token='',localOK=true;
 if(room){try{let k='angel-'+room;token=localStorage.getItem(k)||crypto.randomUUID();localStorage.setItem(k,token)}catch{localOK=false;token=crypto.randomUUID()}}
-const pages=['Тайный ангел','Портреты Артёма','Где логика?','Кто пишет?'],subs=['Войти по QR-коду','12 рисунков','15 библейских загадок','9 переписок'],decks=[[],portraits,logic,chats];
+const pages=['Тайный ангел','Портреты Артёма','Где логика?','Кто пишет?'],subs=['Войти по QR-коду','13 рисунков','15 библейских загадок','9 переписок'],decks=[[],portraits,logic,chats];
 let page=0,idx=0,step=0,stars={},state={},seen='',idea=Math.floor(Math.random()*deeds.length),editing=false,shown=false,confirming=false,polling=0,nonce=0;
 try{stars=JSON.parse(sessionStorage.getItem('noel.points')||'{}')}catch{}
 const b=(act,label,cls='')=>'<button class="'+cls+'" data-do="'+act+'">'+label+'</button>';
@@ -22,7 +22,7 @@ function picture(file){
   imgs[file]=src;bad.delete(file);document.querySelectorAll('[data-img="'+file+'"]').forEach(el=>{el.src=src;el.hidden=false});progress()
  }).catch(()=>{bad.add(file);progress();if(document.querySelector('[data-img="'+file+'"]'))note('Не удалось загрузить изображение. Нажмите «Повторить».')}).finally(()=>loading[file]=false)
 }
-function progress(){let p=$('#pre');if(p)p.textContent=bad.size?'Повторить загрузку':Object.keys(imgs).length+' / 25 готово';let r=$('#retry');if(r)r.hidden=!bad.size}
+function progress(){let p=$('#pre');if(p)p.textContent=bad.size?'Повторить загрузку':Object.keys(imgs).length+' / 27 готово';let r=$('#retry');if(r)r.hidden=!bad.size}
 const files=['qr',...portraits.flatMap(i=>['d'+i,'p'+i])];
 async function warm(){let queue=files.filter(f=>!imgs[f]);async function run(){while(queue.length){let f=queue.shift();picture(f);while(loading[f])await new Promise(r=>setTimeout(r,150))}}await Promise.all([run(),run(),run()])}
 function image(file,alt){picture(file);return '<img data-img="'+file+'" alt="'+alt+'" '+(imgs[file]?'src="'+imgs[file]+'"':'hidden')+'>'}
