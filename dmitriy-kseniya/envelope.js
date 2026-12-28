@@ -1,5 +1,5 @@
 /* Объёмный конверт: сургуч, гнущийся клапан, письмо на сгибе с фотографией. */
-const root=document.documentElement,stage=document.getElementById('stage'),canvas=document.getElementById('env'),cue=document.getElementById('cue'),sec=document.getElementById('letter');
+const root=document.documentElement,stage=document.getElementById('stage'),canvas=document.getElementById('env'),cue=document.getElementById('cue'),sec=document.getElementById('contact');
 const flat=()=>root.classList.add('flat');
 if(!root.classList.contains('flat')){
  const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();start().catch(err=>{console.error(err);flat()})}},{rootMargin:'900px'});io.observe(sec)}
@@ -43,7 +43,9 @@ async function start(){
    if(j===Math.round(FY*.80)){seal.position.set(0,y,z+puff*Math.sin(Math.PI*t*.92));seal.rotation.set(-a,0,-.12);seal.translateZ(.004)}
    y-=Math.cos(a)*st;z+=Math.sin(a)*st}fg.attributes.position.needsUpdate=true;fg.computeVertexNormals()}
  // письмо: две половины листа на сгибе
- const LW=2.86,LH=2.02,[tc,tx]=cv(1144,808);tx.fillStyle='#f8f6ea';tx.fillRect(0,0,1144,808);tx.fillStyle='#5c0f14';tx.letterSpacing='0px';tx.font='124px "Great Vibes"';tx.fillText('Дорогие родные',84,140);tx.fillText('и друзья!',84,232);tx.fillStyle='#2c1214';tx.font='400 63px "Sofia Sans Condensed"';tx.letterSpacing='-.5px';['14 июня 2027 года мы станем семьёй.','Приезжайте к нам на берег: хотим','прожить этот день вместе с вами.'].forEach((s,i)=>tx.fillText(s,84,362+i*74));tx.letterSpacing='0px';tx.fillStyle='#5c0f14';tx.font='112px "Great Vibes"';tx.fillText('Дмитрий и Ксения',84,712);
+ const LW=2.86,LH=2.02,[tc,tx]=cv(1144,808);tx.fillStyle='#f8f6ea';tx.fillRect(0,0,1144,808);{const o=window.__org||{};tx.strokeStyle='#5c0f14';tx.lineWidth=2.5;tx.strokeRect(38,38,1068,732);tx.lineWidth=1.2;tx.strokeRect(50,50,1044,708);tx.textAlign='center';tx.letterSpacing='0px';tx.fillStyle='#5c0f14';tx.font='132px "Great Vibes"';tx.fillText('Наш организатор',572,232);
+  const put=(s,y,z,w)=>{tx.font=w+' '+z+'px "Sofia Sans Condensed"';while(tx.measureText(s).width>940)tx.font=w+' '+(z-=4)+'px "Sofia Sans Condensed"';tx.fillText(s,572,y)};tx.fillStyle='#2c1214';
+  if(o.name||o.phone){if(o.name)put(o.name,410,104,600);if(o.phone)put(o.phone,o.name?530:470,o.name?84:112,o.name?400:600);if(o.tg)put('Telegram: @'+o.tg.replace(/^@/,''),640,68,400)}else{put('Имя и телефон появятся здесь',420,72,400);put('чуть позже',506,72,400)}}
  const tt=new T.CanvasTexture(tc);tt.colorSpace=T.SRGBColorSpace;tt.anisotropy=8;
  const pt=await new T.TextureLoader().loadAsync('img/pismo.webp');pt.colorSpace=T.SRGBColorSpace;pt.anisotropy=8;
  const paper={roughness:.92,bumpMap:grain,bumpScale:.5,envMapIntensity:1},letter=new T.Group(),lower=new T.Group(),upper=new T.Group();S.add(letter);letter.add(lower,upper);
@@ -66,7 +68,7 @@ async function start(){
  let raf=0,last=0,slow=0,fr=0,vis=false;
  function tick(t){raf=vis?requestAnimationFrame(tick):0;const dt=Math.min(.1,(t-last)/1000||.016);last=t;st.t+=dt;const sp=st.goal?1/3.1:-1/1.7;st.o=cl(st.o+sp*dt);st.px+=(st.tx-st.px)*Math.min(1,dt*5);st.py+=(st.ty-st.py)*Math.min(1,dt*5);pose();R.render(S,cam);
   fr++;if(dt>.026)slow++;if(fr%80===0){if(slow>50&&dpr>1){dpr=Math.max(1,dpr-.4);R.setPixelRatio(dpr);size()}slow=0}}
- function set(v){if(st.goal===+v)return;st.goal=+v;stage.setAttribute('aria-expanded',!!v);stage.setAttribute('aria-label',v?'Закрыть конверт':'Открыть конверт с приглашением');cue.style.opacity=v?0:1}
+ function set(v){if(st.goal===+v)return;st.goal=+v;stage.setAttribute('aria-expanded',!!v);stage.setAttribute('aria-label',v?'Закрыть конверт':'Открыть конверт с контактами организатора');cue.style.opacity=v?0:1}
  const touch=matchMedia('(hover:none)').matches;cue.textContent=touch?'Коснитесь конверта':'Наведите на конверт';
  // наведение: только когда курсор над самим конвертом, закрывается при уходе из зоны
  const ray=new T.Raycaster(),v2=new T.Vector2();const over=e=>{const r=stage.getBoundingClientRect();v2.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(v2,cam);return ray.intersectObjects([...env.children,letter],true).length>0};

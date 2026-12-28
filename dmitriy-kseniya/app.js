@@ -1,7 +1,9 @@
 (()=>{'use strict';
 /* ---- настройки пары ---- */
 const CONFIG=window.INVITE_CONFIG||{
- api:'https://109-68-213-160.sslip.io/api/kab/inv/dmitriy-kseniya-p4w8'
+ api:'https://109-68-213-160.sslip.io/api/kab/inv/dmitriy-kseniya-p4w8',
+ // организатор: имя, телефон вида +79991234567, имя в Telegram без @. Пустые поля на сайте не показываются
+ org:{name:'',phone:'+7 987 609-49-67',tg:'NavsegdaOrg'}
 };
 const $=s=>document.querySelector(s),root=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)').matches||/[?&]calm/.test(location.search);
 const cl=x=>Math.max(0,Math.min(1,x));
@@ -12,7 +14,7 @@ function month(el,start,len,mark){el.innerHTML=['пн','вт','ср','чт','п�
 month($('#grid'),1,30,14);month($('#grid-may'),5,31,0);
 const now=new Date(),left=Math.max(0,Math.round((Date.UTC(2027,5,14)-Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()))/864e5)),a=left%10,b=left%100;
 $('#days').textContent=left||'Сегодня';$('#days-w').textContent=left?(a===1&&b!==11?'день':a>1&&a<5&&(b<12||b>14)?'дня':'дней')+' до свадьбы':'наш день';
-$('#ics').addEventListener('click',()=>{const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//NAVSEGDA//Wedding//RU','BEGIN:VEVENT','UID:dmitriy-kseniya-20270614@navseg-da.agency','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART;VALUE=DATE:20270614','DTEND;VALUE=DATE:20270615','SUMMARY:Свадьба Дмитрия и Ксении','LOCATION:Веранда «Мыс»\\, Пироговское водохранилище','END:VEVENT','END:VCALENDAR'].join('\r\n'),u=URL.createObjectURL(new Blob([t],{type:'text/calendar;charset=utf-8'})),l=document.createElement('a');l.href=u;l.download='dmitriy-kseniya-14-06-2027.ics';l.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});
+$('#ics').addEventListener('click',()=>{const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//NAVSEGDA//Wedding//RU','BEGIN:VEVENT','UID:dmitriy-kseniya-20270614@navseg-da.agency','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:20270614T120000Z','DTEND:20270614T200000Z','SUMMARY:Свадьба Дмитрия и Ксении','LOCATION:Веранда «Мыс»\\, комплекс «Солнечный берег»\\, городской округ Мытищи','END:VEVENT','END:VCALENDAR'].join('\r\n'),u=URL.createObjectURL(new Blob([t],{type:'text/calendar;charset=utf-8'})),l=document.createElement('a');l.href=u;l.download='dmitriy-kseniya-14-06-2027.ics';l.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});
 
 /* фото проявляется, как отпечаток в лаборатории */
 (()=>{const box=$('#print'),c=$('#dev'),im=box.querySelector('img');if(calm){c.remove();return}
@@ -58,10 +60,10 @@ if(calm)paints.forEach(m=>{m.o=stroke(m.c,m.n);brush(m)});
 
 /* появление по мере прокрутки */
 const seen=(els,f,m='0px 0px -22% 0px')=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);f(e.target)}}),{rootMargin:m});els.forEach(e=>io.observe(e))};
-if(!calm){seen(document.querySelectorAll('h2,.end-big'),e=>e.classList.add('in'),'0px 0px -12% 0px');seen(paints.map(m=>m.c),e=>{const m=paints.find(p=>p.c===e);paint(m,innerWidth>=900?m.n*420:60)})}
+if(!calm){seen(document.querySelectorAll('h2:not(#lh),.end-big'),e=>e.classList.add('in'),'0px 0px -12% 0px');seen(paints.map(m=>m.c),e=>{const m=paints.find(p=>p.c===e);paint(m,innerWidth>=900?m.n*420:60)})}
 
 /* движение по прокрутке */
-const cal=$('#cal'),place=$('.place'),route=$('#route'),steps=[...document.querySelectorAll('#steps li')],ink=$('.ink'),mail=$('.mail'),wax=$('#wax'),card=$('#card');
+const cal=$('#cal'),place=$('.place'),gate=$('.gate'),etch=$('#etch'),route=$('#route'),steps=[...document.querySelectorAll('#steps li')],ink=$('.ink'),mail=$('.mail'),wax=$('#wax'),card=$('#card');
 let way=null;
 function layout(){const w=route.clientWidth,h=route.clientHeight,pts=[[w/2,0],...steps.map(s=>{const p=s.querySelector('.pt');return[p.offsetLeft+11,s.offsetTop+p.offsetTop+11]}),[w/2,h]];
  let d=`M${pts[0]}`;for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[x,y]=pts[i],m=(y-b)*.66;d+=`C${a} ${b+m} ${x} ${y-m} ${x} ${y}`}
@@ -69,10 +71,11 @@ function layout(){const w=route.clientWidth,h=route.clientHeight,pts=[[w/2,0],..
 function move(){if(!way)return;const y=calm?way.h:innerHeight*.6-route.getBoundingClientRect().top,Y=Math.max(0,Math.min(way.h,y));let i=0;while(i<239&&way.lut[i+1][1]<Y)i++;const[a,b]=way.lut[i],[c,d]=way.lut[i+1],f=d>b?cl((Y-b)/(d-b)):0;ink.style.strokeDashoffset=way.L*(1-(i+f)/240);
  mail.setAttribute('transform',`translate(${a+(c-a)*f} ${Y}) rotate(${Math.max(-16,Math.min(16,(c-a)*1.5))})`);mail.style.opacity=calm?0:1;steps.forEach((s,k)=>s.classList.toggle('on',Y>=way.ys[k]-4))}
 function scroll(){const H=innerHeight;move();
- const r1=place.getBoundingClientRect(),r2=$('#rsvp').getBoundingClientRect(),r3=place.getBoundingClientRect();wax.classList.toggle('show',r1.bottom<H*.7&&r2.top>H*.75);
- if(calm){cal.style.setProperty('--f',1);cal.querySelector('.may').style.visibility='hidden';place.style.setProperty('--o',0);return}
+ const r1=place.getBoundingClientRect(),r2=$('#rsvp').getBoundingClientRect(),r3=gate.getBoundingClientRect(),r4=etch.getBoundingClientRect();wax.classList.toggle('show',r1.bottom<H*.7&&r2.top>H*.75);
+ if(calm){cal.style.setProperty('--f',1);cal.querySelector('.may').style.visibility='hidden';return}
  const r=cal.getBoundingClientRect(),t=cl((H*.80-r.top)/(H*.24));cal.style.setProperty('--f',t.toFixed(4));cal.querySelector('.may').style.visibility=t>.98?'hidden':'';if(t>=1)pencil();
- const q=cl((-r3.top/(r3.height-H)-.12)/.62);place.style.setProperty('--o',(q*q*(3-2*q)).toFixed(4))}
+ const q=cl((-r3.top/(r3.height-H)-.04)/.62),o=q*q*(3-2*q);gate.style.setProperty('--o',o.toFixed(4));if(o>.55)gate.classList.add('opened');
+ etch.style.setProperty('--e',cl((H*.42-r4.top)/(H*.5)).toFixed(4))}
 let q=0;const ask=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;scroll()})};addEventListener('scroll',ask,{passive:true});let w0=innerWidth;
 addEventListener('resize',()=>{ask();if(innerWidth!==w0){w0=innerWidth;layout();paints.forEach(m=>{if(m.o){m.o=stroke(m.c,m.n);m.t=1;brush(m)}})}});layout();scroll();if(document.fonts)document.fonts.ready.then(layout);
 
@@ -92,26 +95,43 @@ cover.addEventListener('click',unfold);if(calm)unfold();
 const form=$('#form'),msg=$('#msg'),ok=$('#ok'),el=form.elements;let busy=false;
 const pick=n=>form.querySelector(`[name="${n}"]:checked`)?.value||'';
 if(CONFIG.api)$('#preview-note').hidden=true;
-const state=()=>{$('#more').hidden=pick('attendance')==='Не смогу'};
-form.addEventListener('input',()=>msg.textContent='');
-form.addEventListener('change',e=>{if(e.target.name==='attendance')state();if(e.target.name==='drink'&&e.target.checked)form.querySelectorAll('[name=drink]').forEach(d=>{if(d!==e.target&&(d.value==='Без алкоголя'||e.target.value==='Без алкоголя'))d.checked=false})});
+const LAST='dk-mate',norm=s=>s.trim().replace(/\s+/g,' '),low=s=>norm(s).toLowerCase().replace(/ё/g,'е');
+let mates={};try{mates=JSON.parse(localStorage.getItem(LAST))||{}}catch(x){}
+const keep=()=>{try{localStorage.setItem(LAST,JSON.stringify(mates))}catch(x){}};
+const drinks=k=>[...form.querySelectorAll(`[name=drink-${k}]:checked`)].map(d=>d.value);
+const state=()=>{const no=pick('attendance')==='Не смогу',two=!no&&pick('pair')==='да';form.querySelectorAll('.yes').forEach(p=>p.hidden=no);$('#mate-f').hidden=$('#mate-p').hidden=!two;for(const k of'gc')$('#other-'+k).hidden=!drinks(k).includes('Другое')};
+form.addEventListener('input',()=>msg.textContent='');form.addEventListener('change',state);
 const fail=(t,f)=>{msg.textContent=t;f&&f.focus()};
 form.addEventListener('submit',async e=>{e.preventDefault();if(busy||el.website.value)return;msg.textContent='';
- const guest=el.guest.value.trim().replace(/\s+/g,' '),att=pick('attendance'),yes=att==='Буду';
- if(guest.split(' ').length<2)return fail('Напишите имя и фамилию.',el.guest);
+ const guest=norm(el.guest.value),att=pick('attendance'),yes=att==='Буду',two=yes&&pick('pair')==='да',mate=two?norm(el.mate.value):'',full=s=>s.split(' ').length>1;
+ if(!full(guest))return fail('Напишите имя и фамилию.',el.guest);
  if(!att)return fail('Отметьте, сможете ли вы прийти.',form.querySelector('[name=attendance]'));
+ if(yes&&!pick('pair'))return fail('Отметьте, придёте ли вы со спутником.',form.querySelector('[name=pair]'));
+ if(two&&!full(mate))return fail('Напишите имя и фамилию спутника.',el.mate);
+ if(two&&low(mate)===low(guest))return fail('Имя спутника совпадает с вашим.',el.mate);
  if(!el.consent.checked)return fail('Нужно согласие на обработку данных.',el.consent);
- const answers=[['Имя и фамилия',guest],['Будете на свадьбе?',att],['Предпочтения по алкоголю',yes?[...form.querySelectorAll('[name=drink]:checked')].map(d=>d.value).join(', '):''],['Любимая песня',yes?el.song.value.trim():'']];
+ // каждый гость отдельной строкой: так таблица сама считает людей
+ const row=(name,go,pair,k)=>[['Имя и фамилия',name],['Будете на свадьбе?',go],['Вместе с',pair],['Предпочтения по алкоголю',k?drinks(k).map(d=>d==='Другое'&&norm(el['other-'+k].value)?'Другое: '+norm(el['other-'+k].value).replace(/,\s*/g,' / '):d).join(', '):''],['Особенности питания',k?el['diet-'+k].value.trim():''],['Трансфер',k?pick('bus'):''],['Комментарий',k==='g'?el.note.value.trim():'']];
+ const rows=[row(guest,att,mate,yes?'g':'')],old=mates[low(guest)];
+ if(two)rows.push(row(mate,'Буду',guest,'c'));
+ if(old&&low(old)!==low(mate))rows.push(row(old,'Не смогу',guest,''));
  const btn=form.querySelector('[type=submit]');
- if(!CONFIG.api)return done('Так увидит гость',`Это предпросмотр: ответ не сохранён. После подключения таблицы здесь появится подтверждение для гостя «${guest}».`);
- busy=true;btn.disabled=true;btn.textContent='Сохраняем…';const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);
- try{const r=await fetch(CONFIG.api+'/rsvp',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},signal:c.signal,body:JSON.stringify({answers,consent:true,_hp:''})}),j=await r.json();
-  if(!r.ok||!j.ok||j.sheet_saved!==true)throw Error('not saved');
-  done(yes?'Ждём вас на берегу':'Спасибо, что сказали',yes?'Ответ сохранён. Если планы изменятся, отправьте анкету ещё раз с тем же именем.':'Ответ сохранён. Если получится приехать, просто измените его.')}
+ if(!CONFIG.api)return done('Предпросмотр',`Это предпросмотр: ответ не сохранён. После подключения таблицы здесь появится подтверждение для гостя «${guest}».`);
+ busy=true;btn.disabled=true;btn.textContent='Сохраняем…';const c=new AbortController(),t=setTimeout(()=>c.abort(),45000);
+ try{for(const answers of rows){const r=await fetch(CONFIG.api+'/rsvp',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},signal:c.signal,body:JSON.stringify({answers,consent:true,_hp:''})}),j=await r.json();
+   if(!r.ok||!j.ok||j.sheet_saved!==true)throw Error('not saved');
+   if(answers===rows[0]&&mate&&!old){mates[low(guest)]=mate;keep()}}
+  if(mate)mates[low(guest)]=mate;else delete mates[low(guest)];keep();
+  done('Спасибо за&nbsp;ваш ответ!',yes?'Обнимаем и с нетерпением ждём встречи!':'Если планы изменятся, просто заполните анкету ещё раз с тем же именем.')}
  catch(x){fail('Ответ не сохранился. Всё осталось в анкете, попробуйте отправить ещё раз.')}
  finally{clearTimeout(t);busy=false;btn.disabled=false;btn.textContent='Отправить ответ'}});
-function done(h,p){$('#ok-h').textContent=h;$('#ok-p').textContent=p;form.hidden=true;ok.hidden=false;ok.focus({preventScroll:true});$('.card').scrollIntoView({block:'start'})}
+function done(h,p){$('#ok-h').innerHTML=h;$('#ok-p').textContent=p;form.hidden=true;ok.hidden=false;ok.focus({preventScroll:true});$('.card').scrollIntoView({block:'start'})}
 const back=()=>{ok.hidden=true;form.hidden=false;msg.textContent='';el.guest.focus({preventScroll:true});$('.card').scrollIntoView({block:'start'})};
 $('#edit').addEventListener('click',back);$('#next').addEventListener('click',()=>{form.reset();state();back()});
-if(calm)root.classList.add('flat');
+/* контакты организатора */
+{const o=CONFIG.org||{};$('#org').textContent=o.name||o.phone?[o.name,o.phone].filter(Boolean).join(', '):'Имя и телефон появятся здесь чуть позже.';
+ if(o.phone)$('#tel').href='tel:'+o.phone.replace(/[^+\d]/g,'');else $('#tel').hidden=true;
+ if(o.tg)$('#tg').href='https://t.me/'+o.tg.replace(/^@/,'');else $('#tg').hidden=true;
+ $('#reach').hidden=!(o.phone||o.tg);window.__org=o}
+state();if(calm)root.classList.add('flat');
 })();
