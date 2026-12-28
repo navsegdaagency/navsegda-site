@@ -259,3 +259,15 @@ fieldset{border:0;padding:0;margin-top:32px;min-width:0}
 .june{isolation:isolate}.may{z-index:1}
 #grid-may>:not(.wd){height:38px}
 @media (min-width:900px){#grid-may>:not(.wd){height:48px}}
+/* подсказка на анкете: рука нажимает, лист приподнимается */
+.cover .press{position:relative;overflow:visible;padding:0 58px 0 24px}
+.hand{position:absolute;right:-14px;top:30px;width:50px;height:63px;fill:#fffdf6;stroke:var(--wine);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;transform-origin:40% 10%;transform:rotate(-14deg);filter:drop-shadow(0 5px 5px rgba(44,18,20,.35));pointer-events:none}
+.hand .fold{fill:none;stroke-width:2}
+.ring{position:absolute;right:4px;top:14px;width:36px;height:36px;border:3px solid var(--cream);border-radius:50%;opacity:0;transform:scale(.3);pointer-events:none}
+@keyframes tap{0%,100%{transform:translate(12px,14px) rotate(-14deg)}26%{transform:translate(0,0) rotate(-14deg)}34%{transform:translate(-1px,-3px) rotate(-14deg) scale(.88)}44%{transform:translate(0,0) rotate(-14deg)}72%{transform:translate(12px,14px) rotate(-14deg)}}
+@keyframes ring{0%,32%{opacity:0;transform:scale(.3)}36%{opacity:1}58%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes push{0%,28%,44%,100%{transform:none}34%{transform:scale(.965)}}
+@keyframes peek{0%,34%{transform:rotateX(0);filter:brightness(1)}50%{transform:rotateX(-26deg);filter:brightness(.9)}62%{transform:rotateX(-22deg);filter:brightness(.92)}84%,100%{transform:rotateX(0);filter:brightness(1)}}
+.cover.hint{animation:peek 3.2s ease-in-out infinite}.hint .hand{animation:tap 3.2s ease-in-out infinite}.hint .ring{animation:ring 3.2s ease-out infinite}.hint .press{animation:push 3.2s ease-in-out infinite}
+.opening .cover .hand,.opening .cover .ring{visibility:hidden}
+@media (min-width:900px){.cover .press{font-size:26px;min-height:66px;padding:0 78px 0 34px}.hand{width:62px;height:78px;top:36px;right:-20px}}

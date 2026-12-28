@@ -90,7 +90,9 @@ async function unfold(){if(card.classList.contains('open')||card.classList.conta
  card.classList.add('open');
  for(let i=0;i<pws.length;i++){const p=pws[i],n=p.firstElementChild;p.style.visibility='';const o={duration:i?520:560,easing:'cubic-bezier(.15,.6,.3,1)'};p.animate([{height:'0px'},{height:hs[i]+'px'}],{...o,fill:'forwards'});await n.animate([{transform:'rotateX(90deg)',filter:'brightness(.6)'},{transform:'rotateX(0deg)',filter:'brightness(1)'}],o).finished;p.getAnimations().forEach(x=>x.cancel());p.style.height=''}
  card.classList.remove('opening');$('#rh').setAttribute('tabindex','-1');$('#rh').focus({preventScroll:true})}
-cover.addEventListener('click',unfold);if(calm)unfold();
+cover.addEventListener('click',unfold);
+/* подсказка «нажмите» играет, только пока лист на экране и закрыт */
+if(!calm)new IntersectionObserver(e=>cover.classList.toggle('hint',e[0].isIntersecting),{threshold:.45}).observe(cover);if(calm)unfold();
 
 /* анкета */
 const form=$('#form'),msg=$('#msg'),ok=$('#ok'),el=form.elements;let busy=false;
