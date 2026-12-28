@@ -69,10 +69,12 @@ function layout(){const w=route.clientWidth,h=route.clientHeight,pts=[[w/2,0],..
  document.querySelectorAll('.way>path').forEach(p=>p.setAttribute('d',d));const L=ink.getTotalLength(),lut=[];for(let i=0;i<=240;i++){const p=ink.getPointAtLength(L*i/240);lut.push([p.x,p.y])}ink.style.strokeDasharray=L;way={L,lut,h,ys:pts.slice(1,-1).map(p=>p[1])};move()}
 function move(){if(!way)return;const y=calm?way.h:innerHeight*.6-route.getBoundingClientRect().top,Y=Math.max(0,Math.min(way.h,y));let i=0;while(i<239&&way.lut[i+1][1]<Y)i++;const[a,b]=way.lut[i],[c,d]=way.lut[i+1],f=d>b?cl((Y-b)/(d-b)):0;ink.style.strokeDashoffset=way.L*(1-(i+f)/240);
  mail.setAttribute('transform',`translate(${a+(c-a)*f} ${Y}) rotate(${Math.max(-16,Math.min(16,(c-a)*1.5))})`);mail.style.opacity=calm?0:1;steps.forEach((s,k)=>s.classList.toggle('on',Y>=way.ys[k]-4))}
+/* календарь дошёл до середины экрана: страница перелистывается сама, один раз */
+let flipped=false;function flip(){flipped=true;const m=cal.querySelector('.may');cal.classList.add('flip');let done=0;const end=()=>{if(done)return;done=1;m.style.visibility='hidden';pencil()};m.addEventListener('animationend',e=>{if(e.target===m&&!e.pseudoElement)end()});setTimeout(end,2600)}
 function scroll(){const H=innerHeight;move();
  const r1=place.getBoundingClientRect(),r2=$('#rsvp').getBoundingClientRect(),r3=gate.getBoundingClientRect(),r4=etch.getBoundingClientRect();wax.classList.toggle('show',r1.bottom<H*.7&&r2.top>H*.75);
- if(calm){cal.style.setProperty('--f',1);cal.querySelector('.may').style.visibility='hidden';return}
- const r=cal.getBoundingClientRect(),t=cl((H*.80-r.top)/(H*.24));cal.style.setProperty('--f',t.toFixed(4));cal.querySelector('.may').style.visibility=t>.98?'hidden':'';if(t>=1)pencil();
+ if(calm){cal.querySelector('.may').style.visibility='hidden';return}
+ const r=cal.getBoundingClientRect();if(!flipped&&r.top+r.height/2<=H*.54)flip();
  const q=cl((-r3.top/(r3.height-H)-.04)/.62),o=q*q*(3-2*q);gate.style.setProperty('--o',o.toFixed(4));if(o>.55)gate.classList.add('opened');
  etch.style.setProperty('--e',cl((H*.42-r4.top)/(H*.5)).toFixed(4))}
 let q=0;const ask=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;scroll()})};addEventListener('scroll',ask,{passive:true});let w0=innerWidth;
