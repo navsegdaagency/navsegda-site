@@ -16,17 +16,16 @@ const now=new Date(),left=Math.max(0,Math.round((Date.UTC(2027,5,14)-Date.UTC(no
 $('#days').textContent=left||'Сегодня';$('#days-w').textContent=left?(a===1&&b!==11?'день':a>1&&a<5&&(b<12||b>14)?'дня':'дней')+' до свадьбы':'наш день';
 $('#ics').addEventListener('click',()=>{const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//NAVSEGDA//Wedding//RU','BEGIN:VEVENT','UID:dmitriy-kseniya-20270614@navseg-da.agency','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:20270614T120000Z','DTEND:20270614T200000Z','SUMMARY:Свадьба Дмитрия и Ксении','LOCATION:Веранда «Мыс»\\, комплекс «Солнечный берег»\\, городской округ Мытищи','END:VEVENT','END:VCALENDAR'].join('\r\n'),u=URL.createObjectURL(new Blob([t],{type:'text/calendar;charset=utf-8'})),l=document.createElement('a');l.href=u;l.download='dmitriy-kseniya-14-06-2027.ics';l.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});
 
-/* фото проявляется, как отпечаток в лаборатории */
+/* фото проявляется, как полароид: из светлой дымки */
 (()=>{const box=$('#print'),c=$('#dev'),im=box.querySelector('img');if(calm){c.remove();return}
  const g=c.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:true});if(!g){c.remove();return}
  const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);return o},P=g.createProgram();
  g.attachShader(P,sh(g.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}'));
  g.attachShader(P,sh(g.FRAGMENT_SHADER,`precision highp float;varying vec2 v;uniform sampler2D t;uniform float p,z;uniform vec4 f;
  float h(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5);}float n(vec2 q){vec2 i=floor(q),u=fract(q);u=u*u*(3.-2.*u);return mix(mix(h(i),h(i+vec2(1,0)),u.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),u.x),u.y);}
- void main(){float w=1.-smoothstep(.5,1.,p);vec2 q=v+vec2(sin(v.y*17.+z*2.1)+sin(v.y*9.-z*1.4),sin(v.x*13.-z*1.7))*.005*w;
- vec3 c=texture2D(t,vec2(f.x+q.x*f.z,f.y+(1.-q.y)*f.w)).rgb;float l=dot(c,vec3(.3,.6,.1)),m=n(v*vec2(3.,4.)+3.)*.6+n(v*9.)*.28+n(v*24.)*.12;
- float k=smoothstep(0.,.45,p*1.75-.72*l-.55*m);vec3 o=mix(vec3(.95,.93,.88),c,k);
- float r=1.-smoothstep(.55,1.,p);vec3 red=vec3(.1,.0,.005)+dot(o,vec3(.3,.6,.1))*vec3(.44,.04,.055);red+=vec3(.09,.012,.012)*smoothstep(.55,1.,sin(v.x*6.+v.y*14.+z*1.6+3.*n(v*3.+z*.3)))*w;gl_FragColor=vec4(mix(o,red,r),1.);}`));
+ void main(){vec3 c=texture2D(t,vec2(f.x+v.x*f.z,f.y+(1.-v.y)*f.w)).rgb;float l=dot(c,vec3(.3,.6,.1)),m=n(v*vec2(2.,3.)+3.)*.7+n(v*7.)*.3;
+ float k=smoothstep(0.,1.,p*1.7-.7*m),q=smoothstep(0.,1.,p*1.9-.45*l-.45*m);vec3 veil=mix(vec3(.80,.79,.75),vec3(.90,.89,.86),v.y*.6+m*.4);
+ vec3 soft=mix(vec3(.80,.79,.76),c,.45);gl_FragColor=vec4(mix(veil,mix(soft,c,q),k),1.);}`));
  g.linkProgram(P);if(!g.getProgramParameter(P,g.LINK_STATUS)){c.remove();return}g.useProgram(P);
  g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(P,0,'a');g.vertexAttribPointer(g.getAttribLocation(P,'a'),2,g.FLOAT,false,0,0);
  const U=n=>g.getUniformLocation(P,n);let run=0;
