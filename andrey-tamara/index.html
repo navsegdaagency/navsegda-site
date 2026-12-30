@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Андрей и Тамара</title>
+<meta name="description" content="Приглашение на свадьбу Андрея и Тамары">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#0b0b0b">
+<meta property="og:title" content="Андрей и Тамара"><meta property="og:description" content="Приглашение на нашу свадьбу 27 августа 2027">
+<link rel="preload" href="fonts/alumni-sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/paper.webp" as="image">
+<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="style.css?v=15">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header class="hero" id="top">
+  <canvas id="paper" aria-hidden="true"></canvas>
+  <div class="tile"><h1 aria-label="Андрей и Тамара"><i data-ink="andrey"></i><i data-ink="i" class="amp"></i><i data-ink="tamara"></i></h1><p class="tile-date" data-date="short"></p></div>
+</header>
+<main>
+  <section class="post" id="letter" aria-labelledby="lh">
+    <div class="env" id="env">
+      <h2 class="post-h"><i data-ink="letter" data-say="Вам"></i><span class="caps">письмо</span></h2>
+      <button class="envelope" id="open" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Открыть письмо">
+        <span class="back"></span><span class="slip"></span><span class="pocket"></span><span class="flap"><b></b></span>
+        <svg class="thread" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M150 112L0 34"/><path pathLength="1" d="M150 112L300 34"/><path pathLength="1" d="M150 112L141 200"/><path pathLength="1" d="M150 112L162 200"/></svg>
+      </button>
+      <p class="cue" id="cue">Нажмите на розу</p>
+    </div>
+    <article class="sheet" id="sheet"><h2 id="lh">Дорогие наши!</h2>
+      <p>Совсем скоро в&nbsp;нашей жизни наступит особенный день, когда мы&nbsp;станем семьёй.</p>
+      <p>Нам хочется разделить этот момент с&nbsp;самыми близкими и&nbsp;дорогими нашему сердцу людьми.</p>
+      <p>Будем счастливы видеть вас на&nbsp;нашей свадьбе, вместе смеяться, танцевать, обниматься и&nbsp;создавать воспоминания, к&nbsp;которым захочется возвращаться спустя много лет.</p>
+      <p class="sign">Андрей и&nbsp;Тамара</p></article>
+    <canvas class="rose" id="rose" aria-hidden="true"></canvas>
+  </section>
+
+  <section class="day" id="day" aria-labelledby="dh"><h2 id="dh" class="vh">Дата свадьбы</h2><div id="digits" class="digits"></div><div class="day-b"><p id="day-t"></p><button class="line" id="ics" type="button" hidden>Добавить в&nbsp;календарь</button></div></section>
+
+  <section class="lift" id="place" aria-labelledby="ph"><div class="stick">
+    <canvas id="city" aria-hidden="true"></canvas>
+    <svg class="dial" id="dial" viewBox="0 0 320 176" aria-hidden="true"></svg>
+    <div class="roof" id="roof"><h2 id="ph" aria-label="Восьмой этаж"><i data-ink="place"></i></h2><p class="caps big">Rooftop</p><p>Отель St.&nbsp;Regis<br>Никольская улица, 12, Москва</p><a class="btn" href="https://yandex.ru/maps/-/CXxrUS-m" target="_blank" rel="noopener">Открыть карту</a></div>
+  </div></section>
+
+  <section class="time" id="program" aria-labelledby="gh"><div class="stick">
+    <h2 id="gh" aria-label="Тайминг"><i data-ink="time"></i></h2>
+    <svg id="clock" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
+    <ol id="steps"><li data-t="15:00"><time>15:00</time><h3 class="caps">Сбор гостей</h3><p>Велком</p></li><li data-t="16:00"><time>16:00</time><h3 class="caps">Церемония</h3><p>Главное «да» этого дня</p></li><li data-t="17:00"><time>17:00</time><h3 class="caps">Банкет</h3><p>Садимся за&nbsp;праздничный стол</p></li><li data-t="22:00"><time>22:00</time><h3 class="caps">Завершение</h3><p>Обнимаемся на&nbsp;прощание</p></li></ol>
+  </div></section>
+
+  <section class="dress" id="dress" aria-labelledby="ch">
+    <div class="dress-c"><h2 id="ch" aria-label="Дресс-код"><i data-ink="dress"></i></h2><p>Вечер у&nbsp;нас торжественный, и&nbsp;нам будет очень приятно, если вы&nbsp;выберете нарядную классику: платье, костюм, рубашку с&nbsp;брюками.</p><p>Шорты, топы и&nbsp;спортивные вещи пусть подождут другого дня. А&nbsp;оттенок возьмите из&nbsp;нашей палитры.</p></div>
+    <div class="silk" id="silk"><div class="stick"><canvas id="cloth" aria-hidden="true"></canvas>
+      <ul class="looks"><li><h3 aria-label="Чёрный"><i data-ink="c0"></i></h3><div class="shots"><img src="img/fig-black-w.webp?v=2" width="409" height="1300" style="--u:375" alt="Женщина в чёрном атласном платье на тонких бретелях" loading="lazy"><img src="img/fig-black-m.webp?v=2" width="641" height="1300" style="--u:400" alt="Мужчина в чёрном смокинге с бабочкой" loading="lazy"></div></li><li><h3 aria-label="Оливковый"><i data-ink="c1"></i></h3><div class="shots"><img src="img/fig-olive-w.webp?v=2" width="640" height="1300" style="--u:370" alt="Женщина в оливковом атласном платье с драпировкой" loading="lazy"><img src="img/fig-olive-m.webp?v=2" width="626" height="1300" style="--u:385" alt="Мужчина в тёмно-оливковом костюме с жилетом" loading="lazy"></div></li><li><h3 aria-label="Бежевый"><i data-ink="c2"></i></h3><div class="shots"><img src="img/fig-beige-w.webp?v=3" width="536" height="1300" style="--u:385" alt="Женщина в светлом бежевом платье" loading="lazy"><img src="img/fig-beige-m.webp?v=2" width="575" height="1300" style="--u:405" alt="Мужчина в бежевом костюме с галстуком" loading="lazy"></div></li><li><h3 aria-label="Голубой"><i data-ink="c3"></i></h3><div class="shots"><img src="img/fig-sky-w.webp?v=2" width="675" height="1300" style="--u:370" alt="Женщина в голубом атласном платье" loading="lazy"><img src="img/fig-sky-m.webp?v=2" width="586" height="1300" style="--u:390" alt="Мужчина в голубом пиджаке и рубашке" loading="lazy"></div></li></ul>
+      <div class="swatch" id="swatch"><button type="button" aria-label="Чёрный"></button><button type="button" aria-label="Оливковый"></button><button type="button" aria-label="Бежевый"></button><button type="button" aria-label="Голубой"></button></div></div></div>
+  </section>
+
+  <section class="rsvp" id="rsvp" aria-labelledby="rh">
+    <div class="rsvp-h"><h2 id="rh" aria-label="Анкета"><i data-ink="form"></i></h2><p>Чтобы мы&nbsp;могли продумать каждую деталь, пожалуйста, уделите пару минут анкете. На&nbsp;каждого гостя своя.</p></div>
+    <button class="tag" id="tag" type="button" aria-expanded="false" aria-controls="card"><svg viewBox="0 0 200 420" aria-hidden="true"><path class="str" d="M100 0V168"/><path class="lab" d="M62 168h76l32 38v196H30V206z"/><circle cx="100" cy="196" r="9"/><path class="str" d="M100 168q-14 14 0 28"/></svg><span><b class="caps">Ваш<br>ответ</b>Нажмите</span></button>
+    <div class="card" id="card">
+      <p class="draft" id="draft">Предпросмотр: таблица ещё не&nbsp;подключена, ответы не&nbsp;сохраняются.</p>
+      <form id="form" novalidate>
+        <label class="field"><span>Имя и&nbsp;фамилия</span><input name="guest" autocomplete="name" maxlength="120"></label>
+        <fieldset><legend>Вы&nbsp;придёте?</legend><label><input type="radio" name="attendance" value="Буду"><span>С&nbsp;удовольствием приду</span></label><label><input type="radio" name="attendance" value="Не смогу"><span>К&nbsp;сожалению, не&nbsp;смогу</span></label></fieldset>
+        <div class="yes">
+          <fieldset><legend>Горячее</legend><label><input type="radio" name="hot" value="Мясо"><span>Мясо</span></label><label><input type="radio" name="hot" value="Рыба"><span>Рыба</span></label></fieldset>
+          <fieldset class="many"><legend>Что будете пить? <small>Можно несколько</small></legend><label><input type="checkbox" name="drink" value="Игристое вино"><span>Игристое</span></label><label><input type="checkbox" name="drink" value="Белое вино"><span>Белое вино</span></label><label><input type="checkbox" name="drink" value="Красное вино"><span>Красное вино</span></label><label><input type="checkbox" name="drink" value="Водка"><span>Водка</span></label><label><input type="checkbox" name="drink" value="Виски"><span>Виски</span></label><label><input type="checkbox" name="drink" value="Коньяк"><span>Коньяк</span></label><label><input type="checkbox" name="drink" value="Джин"><span>Джин</span></label><label><input type="checkbox" name="drink" value="Безалкогольные напитки"><span>Без алкоголя</span></label></fieldset>
+          <label class="field"><span>Особенности питания</span><small>Укажите, если есть аллергия</small><textarea name="diet" rows="2" maxlength="600"></textarea></label>
+        </div>
+        <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="consent"><input type="checkbox" name="consent"><span>Согласен(на) на&nbsp;обработку указанных данных для организации свадьбы. <a href="https://navseg-da.agency/soglasie/" target="_blank" rel="noopener">Согласие</a> и&nbsp;<a href="https://navseg-da.agency/privacy/" target="_blank" rel="noopener">политика конфиденциальности</a>.</span></label>
+        <p class="msg" id="msg" role="alert"></p><button class="btn dark" type="submit">Отправить ответ</button>
+      </form>
+      <div class="ok" id="ok" tabindex="-1" hidden><h3 class="caps" id="ok-h"></h3><p id="ok-p"></p><button class="btn dark" id="next" type="button">Анкета для другого гостя</button><button class="line" id="edit" type="button">Изменить этот ответ</button></div>
+    </div>
+  </section>
+
+  <section class="end" id="contact" aria-labelledby="qh"><div class="ask"><h2 id="qh" class="caps">Остались вопросы?</h2><p>Наш координатор Анастасия поможет с&nbsp;дорогой, сюрпризом и&nbsp;всем остальным.</p><p class="reach"><a class="btn" href="tel:+79876094967">+7&nbsp;987&nbsp;609-49-67</a><a class="btn" href="https://t.me/NavsegdaOrg" target="_blank" rel="noopener">Telegram</a></p></div>
+    <canvas class="rose2" id="rose2" aria-hidden="true"></canvas>
+    <div class="love"><h2 aria-label="С любовью"><i data-ink="love"></i></h2><p class="caps">Андрей и&nbsp;Тамара</p><a href="https://navseg-da.agency/" target="_blank" rel="noopener">Агентство НАВСЕГДА</a></div></section>
+</main>
+<script src="ink.js?v=15"></script><script src="app.js?v=15"></script><script type="module" src="rose.js?v=15"></script>
+</body>
+</html>
