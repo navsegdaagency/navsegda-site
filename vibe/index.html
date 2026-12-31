@@ -6,11 +6,11 @@ main{max-width:520px;margin:auto;padding:20px}h1,h2,h3,p{margin:.55em 0}h1,h2{le
 @media(max-width:760px){.admin .split,.split{grid-template-columns:1fr}.admin .sticky{position:static}.admin main{padding:12px}.admin .row label{flex-basis:42%}.line{font-size:13px;gap:4px}.line em{min-width:1.4em}.line strong{width:1.3em}.teams{grid-template-columns:1fr}.hall .split{grid-template-columns:1fr 1fr}.hall .line{gap:.3em}.hall .line em{min-width:1.5em}}
 @keyframes float{50%{transform:translateY(-5px) rotate(2deg)}}@keyframes in{from{opacity:.2;transform:translateY(8px)}}@keyframes fall{to{transform:translateY(110vh) rotate(650deg)}}
 </style>
-<body><main></main><dialog></dialog><div id="toast"></div><audio id="player" playsinline></audio>
+<body><main><div class="center" style="padding-top:28vh"><h1>Один вайб</h1><p>Загружаем игру…</p></div></main><dialog></dialog><div id="toast"></div><audio id="player" playsinline></audio>
 <script>window.VIBE_API="https://vibe.109-68-213-160.sslip.io"</script>
 <script>
-const $=s=>document.querySelector(s),M=$('main'),D=$('dialog'),A=$('audio'),API=window.VIBE_API||'',place=API?location.search.slice(1).replace(/&.*/,''):location.pathname.slice(1),U=p=>API?location.pathname+'?'+p:'/'+p,PUB=p=>location.origin+U(p),admin=place=='admin',hall=place.startsWith('screen/'),E=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),B=(txt,fn,cl='',dis=false)=>`<button class="${cl}" onclick="${E(fn)}" ${dis?'disabled':''}>${txt}</button>`,link=(text,url)=>`<a target="_blank" href="${E(url)}">${text} ↗</a>`
-let code=admin?location.hash.slice(1):place.split('/').pop(),S,L,G,id,ri=0,qi=0,prev='',draft=[],dk='',offset=0,toastTimer,busy=false,token=localStorage['v'+code]||'',playing=0,volume=1,preview=false
+const $=s=>document.querySelector(s),M=$('main'),D=$('dialog'),A=$('audio'),API=window.VIBE_API||'',place=API?location.search.slice(1).replace(/&.*/,''):location.pathname.slice(1),U=p=>API?location.pathname+'?'+p:'/'+p,PUB=p=>location.origin+U(p),admin=place=='admin',hall=/^screen(\/|$)/.test(place),E=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),B=(txt,fn,cl='',dis=false)=>`<button class="${cl}" onclick="${E(fn)}" ${dis?'disabled':''}>${txt}</button>`,link=(text,url)=>`<a target="_blank" href="${E(url)}">${text} ↗</a>`
+let code=admin?location.hash.slice(1):place=='screen'?'':place.split('/').pop(),S,L,G,id,ri=0,qi=0,prev='',draft=[],dk='',offset=0,toastTimer,busy=false,token=localStorage['v'+code]||'',playing=0,volume=1,preview=false
 if(!admin&&location.hash){localStorage['v'+code]=token=location.hash.slice(1);history.replaceState(null,'',U(code))}
 document.body.className=admin?'admin':hall?'hall':''
 const art=`<svg class="hero" viewBox="0 0 400 226" fill="none"><g transform="rotate(-14 200 112)"><ellipse cx="200" cy="119" rx="186" ry="60" stroke="#aa96ff" stroke-width="2"/><path d="M49 108L122 95 84 46 151 72 153 12 188 59 238 5 228 65 320 29 274 93 369 107 279 134 317 199 246 165 233 221 196 178 135 217 146 165 64 176 117 131Z" fill="var(--violet)"/><circle cx="198" cy="113" r="85" fill="#10112a" transform="translate(4 8)"/><circle cx="198" cy="113" r="85" fill="var(--lime)"/><g fill="#11132f"><rect x="164" y="65" width="18" height="46" rx="9"/><rect x="214" y="65" width="18" height="46" rx="9"/></g><path d="M144 122Q194 201 252 121" stroke="#11132f" stroke-width="12" stroke-linecap="round"/><path d="M14 119A186 60 0 0 0 386 119" stroke="white" stroke-width="3"/><circle cx="69" cy="162" r="10" fill="#ff78bc"/></g><path fill="white" d="M320 8Q323 38 349 39Q321 40 320 70Q317 41 290 39Q317 36 320 8M65 25Q68 44 85 45Q68 47 65 65Q64 47 45 45Q64 43 65 25"/><path fill="#ff84c8" d="M329 137l9 17 19 -6 -11 17 13 16 -20 -5 -8 18 -2 -20 -20 -2 18 -11z"/></svg>`
@@ -18,7 +18,7 @@ function brand(g={}){return '<div class="brand">'+(g.logo?'<img height="38" src=
 function toast(x){$('#toast').textContent=x;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').textContent='',3800)}
 // The page may live on another domain than the game server, so media paths are completed on the way in and restored on the way out.
 const own=()=>{try{return localStorage.vibeOwner||''}catch{return ''}},inward=t=>JSON.parse(t.split('"/media/').join('"'+API+'/media/'))
-async function api(op,d={}){let res=await fetch(API+'/api',{method:'POST',headers:{'Content-Type':'application/json','X-Team':token,'X-Owner':own()},body:JSON.stringify({op,code,...d}).split('"'+API+'/media/').join('"/media/')});if(op=='csv')return res.blob();let x=inward(await res.text());if(!res.ok)throw Error(x.error);return x}
+async function api(op,d={}){let stop=new AbortController(),timer=setTimeout(()=>stop.abort(),12000),res;try{res=await fetch(API+'/api',{signal:stop.signal,method:'POST',headers:{'Content-Type':'application/json','X-Team':token,'X-Owner':own()},body:JSON.stringify({op,code,...d}).split('"'+API+'/media/').join('"/media/')})}catch(e){throw Error('Нет связи с игрой')}finally{clearTimeout(timer)}if(op=='csv')return res.blob();let x=inward(await res.text());if(!res.ok)throw Error(x.error);return x}
 window.onunhandledrejection=e=>toast(e.reason.message)
 function shut(){if(D.close)D.close();else{D.removeAttribute('open');D.style.cssText='display:none'}}
 function modal(html){D.innerHTML=html+'<p>'+B('Закрыть','shut()')+'</p>';if(D.showModal)D.showModal();else{D.setAttribute('open','');D.style.cssText='display:block;position:fixed;top:5vh;left:2vw;right:2vw;margin:auto;z-index:30'}}
@@ -76,7 +76,7 @@ async function poll(){
  if(sig==prev&&S)S.rev=v.rev;if(sig!=prev){prev=sig;let was=S;S=v;if(D.hasAttribute('open')&&!admin&&was?.p!=v.p)shut();if(admin)control();else{if(dk!=key()||!['open','pause'].includes(was?.p)){dk=key();draft=[...(S.own.a||[])]}
  if(!hall&&was?.me&&was.p==v.p&&v.p=='open'&&was.me==v.me){counter();return}
  render();if(was?.p!=v.p)scrollTo(0,0)}}
- }catch(e){if(e.message=='Войдите в пульт'){code='';entry(true)}else if($('#connection'))$('#connection').textContent='⚠ Нет связи';else if(!hall)toast(e.message)}finally{busy=false}}
+ }catch(e){if(!S&&e.message!='Войдите в пульт'){if(admin&&e.message=='Игра не найдена')return library();return trouble(e.message)}if(e.message=='Войдите в пульт'){code='';entry(true)}else if($('#connection'))$('#connection').textContent='⚠ Нет связи';else if(!hall)toast(e.message)}finally{busy=false}}
 let pending,scheduled
 async function unlock(){try{if(pending){await A.play();pending=false}else if(A.paused){let ctx=new AudioContext();await ctx.resume();let o=ctx.createOscillator(),gain=ctx.createGain();gain.gain.value=.03;o.connect(gain).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.15);let src=A.getAttribute('src');A.src='data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==';await A.play();if(src)A.src=src}await api('sound',{hall});if(!hall)toast('Звук включён')}catch(e){if(!hall)toast('Нажмите ещё раз для запуска звука')}}
 if(hall&&!window.frameElement){document.addEventListener('click',unlock);document.addEventListener('keydown',e=>{if(e.code=='Space')unlock()})}
@@ -156,9 +156,13 @@ function control(){
 if(code=='preview')preview=true
 else if(code){poll();setInterval(poll,850)}
 else if(admin)library();else if(API)waiting();else entry()
+function trouble(why){
+ let gone=/не найдена|код игры/.test(why)
+ M.innerHTML='<div class="center" style="padding-top:12vh">'+brand()+'<h1>'+(gone?'Этой игры уже нет':'Нет связи с игрой')+'</h1><p>'+(gone?'Возможно, запущена новая.':'Пробуем подключиться ещё раз. Проверьте интернет и отключите VPN.')+'</p><p>'+(gone&&API?'<a class="primary" href="'+E(U(hall?'screen':''))+'">Открыть текущую игру</a>':B('Обновить','location.reload()','primary'))+'</p></div>'
+}
 async function waiting(){
  M.innerHTML='<div class="center" style="padding-top:6vh">'+brand()+art+'<h2>Игра ещё не началась</h2><p>Страница откроет её сама. Не закрывайте.</p></div>'
- try{let c=await api('now');if(c)return location.replace(U(c))}catch{}
+ try{let c=await api('now');if(c)return location.replace(U(hall?'screen/'+c:c))}catch{}
  setTimeout(waiting,4000)
 }
 </script></body></html>
