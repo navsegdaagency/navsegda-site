@@ -572,11 +572,66 @@ function jump(to) {
 function control() {
   let { p, r, q, rounds } = S, u = rounds[r].qs[q], music = u.type == "music", open = [...document.querySelectorAll("details")].map((x) => x.open);
   if (!$("#live")) M.innerHTML = "<header>" + B("← Игры", "library()") + brand(S.game) + '<b id="connection">● На связи</b>' + link("Общий экран", U("screen/" + code)) + link("Телефон", U(code)) + '</header><div class="split"><div class="sticky"><iframe src="' + U("screen/" + code) + '"></iframe><div id="live"></div></div><div id="side"></div></div>';
-  $("#live").innerHTML = '<div class="card"><div class="eyebrow">' + (S.test ? "Тест" : "Эфир") + " • " + code + " • Раунд " + (r + 1) + " / " + rounds.length + "</div><h2>" + E(rounds[r].name) + " " + (["open", "pause"].includes(p) ? '<span class="timer"></span>' : "") + '</h2><div class="row">' + next() + "</div><p>✓ Ответили " + ids().filter((t) => S.teams[t].sent).length + " из " + ids().length + "</p>" + (S.undo ? action("↶ Отменить правку", "undo") : "") + "</div>";
+  $("#live").innerHTML = '<div class="card"><div class="eyebrow">' + (S.test ? "Тест" : "Эфир") + " • " + code + " • Раунд " + (r + 1) + " / " + rounds.length + "</div><h2>" + E(rounds[r].name) + " " + (["open", "pause"].includes(p) ? '<span class="timer"></span>' : "") + '</h2><div class="row">' + next() + "</div><p>✓ Ответили " + ids().filter((t) => S.teams[t].sent).length + " из " + ids().length + "</p><small>Стрелки: → дальше, ← назад</small>" + (S.undo ? action("↶ Отменить правку", "undo") : "") + "</div>";
   $("#side").innerHTML = '<div class="card"><div class="row">' + action(S.registration ? "Закрыть регистрацию" : "Открыть регистрацию", "register") + B("CSV", "csv()") + '</div><details><summary>Переход к вопросу</summary><select id="jump">' + rounds.flatMap((a, i) => a.qs.map((x, j) => '<option value="' + i + "." + j + '" ' + (i == r && j == q ? "selected" : "") + ">" + (i + 1) + "." + (j + 1) + " " + E(x.text) + "</option>")).join("") + '</select><div class="row">' + B("Вопрос", 'jump("question")') + B("Проверка", 'jump("review")') + go("Лобби", "lobby", 0, 0, "") + go("Рейтинг", "rank", r, q, "") + "</div></details>" + (p == "review" ? review(u) : "<h3>" + (q + 1) + ". " + E(u.text) + "</h3><small>" + E(u.notes) + " " + (u.key ? "Ключ · " + E(u.key) : "") + "</small>") + '</div><div class="card"><h3>Звук · ' + (S.mode == "hall" ? "общий" : "телефоны") + '</h3><div class="row">' + action("Общий звук", "mode", { value: "hall" }) + action("Телефоны", "mode", { value: "phones" }) + "</div><p>Экран " + (S.ready.includes("hall") ? "✓" : "○ (щёлкните по экрану)") + " · Телефоны " + S.ready.filter((x) => x != "hall").length + "/" + ids().length + "</p>" + (music ? '<div class="row">' + ["play", "pause", "resume", "stop"].map((cmd, i) => B(["▶ С начала", "Ⅱ", "Продолжить", "Стоп"][i], `act("audio",{cmd:"${cmd}",volume})`)).join("") + '</div><input type="range" value="' + volume * 100 + `" onchange="volume=this.value/100;act('audio',{cmd:'volume',volume})"><small>Если на проекторе тихо, включи с этого ноутбука:</small><div class="row">` + B("▶ Начало", `local('${u.intro}')`) + B("▶ Продолжение", `local('${u.next}')`) + B("■", "$('audio').pause()") + "</div>" : "") + '</div><div class="card"><h3>Команды · ' + ids().length + "/15</h3>" + ids().map((t) => "<details><summary>" + E(S.teams[t].name) + (S.teams[t].sent ? " ✓" : " ◷") + (S.ready.includes(t) ? " ♬" : "") + '</summary><div class="row">' + ["rename", "hide", "adjust", "transfer"].map((op, i) => B(["Имя", "Скрыть фото", "± Баллы", "Перенос"][i], `teamAction('${t}','${op}')`)).join("") + "</div></details>").join("") + B("Удалить все фото", 'if(confirm("Удалить фото и историю отмены?"))act("purge")', "danger") + "</div><details><summary>Журнал изменений</summary>" + S.log.slice().reverse().map((x) => "<p>" + E(x) + "</p>").join("") + "</details>";
   document.querySelectorAll("details").forEach((x, i) => x.open = !!open[i]);
   tick();
 }
+function plan(c, dir) {
+  let { p, r, q, rounds, shown, gs, old } = c, qs = rounds[r].qs, last = q + 1 == qs.length, to = (t, R2 = r, Q2 = q) => ["goto", { to: t, r: R2, q: Q2 }], after = () => last ? to("winner") : to("question", r, q + 1);
+  if (dir > 0) {
+    if (p == "lobby") return to("round", 0, 0);
+    if (p == "round") return to("question");
+    if (p == "question") return Object.keys(old).length ? after() : ["open", {}];
+    if (p == "open") return ["close", {}];
+    if (p == "pause") return ["resume", {}];
+    if (p == "review") return ["approve", {}];
+    if (["ready", "group"].includes(p) && shown < gs.length) return ["reveal", {}];
+    if (["ready", "group"].includes(p) && qs[q].type == "music") return ["key", {}];
+    if (["ready", "group", "key"].includes(p)) return ["summary", {}];
+    if (p == "summary") return after();
+    if (p == "winner") return to("rank");
+    if (p == "rank") return r + 1 == rounds.length ? to("final") : to("round", r + 1, 0);
+    return;
+  }
+  if (p == "round") return r ? to("rank", r - 1, rounds[r - 1].qs.length - 1) : to("lobby", 0, 0);
+  if (p == "question") return q ? to("question", r, q - 1) : to("round", r, 0);
+  if (["review", "ready", "group", "key", "summary", "winner"].includes(p)) return to("question");
+  if (p == "rank") return to("winner");
+  if (p == "final") return to("rank");
+}
+let stepping = false, stepped = 0, sure = 0;
+async function step(dir) {
+  if (stepping || Date.now() - stepped < 700) return;
+  stepping = true;
+  try {
+    if (!own()) return toast("Чтобы листать стрелками, войди в пульт в этом же браузере");
+    if (hall && !window.frameElement && (!loud || pending)) await unlock();
+    let c = await api("control"), n = Object.values(c.teams).filter((t) => t.sent).length, all = Object.keys(c.teams).length;
+    if (dir < 0 && ["open", "pause"].includes(c.p)) return toast("Идёт приём ответов. Сначала закрой его стрелкой →");
+    if (dir > 0 && c.p == "open" && n < all && Date.now() - sure > 5e3) {
+      sure = Date.now();
+      return toast("Ответили " + n + " из " + all + ". Нажми → ещё раз, чтобы закрыть приём");
+    }
+    let x = plan(c, dir);
+    if (!x) return;
+    sure = 0;
+    await api(x[0], __spreadValues({ phase: c.p, k: c.r + "." + c.q }, x[1]));
+    asked = 0;
+    await poll();
+  } catch (e) {
+    toast(e.message == "Войдите в пульт" ? "Чтобы листать стрелками, войди в пульт в этом же браузере" : e.message);
+  } finally {
+    stepping = false;
+    stepped = Date.now();
+  }
+}
+if ((admin || hall) && code && code != "preview") document.addEventListener("keydown", (e) => {
+  let dir = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key];
+  if (!dir || e.repeat || e.altKey || e.ctrlKey || e.metaKey || D.open || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.type != "checkbox") return;
+  e.preventDefault();
+  step(dir);
+});
 window.vibeReady = true;
 if (code == "preview") preview = true;
 else if (code) {
